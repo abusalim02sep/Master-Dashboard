@@ -1,87 +1,2226 @@
-# Solarsquare CHS Installation Dashboard
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Solarsquare Installation Dashboard</title>
+<style>
+:root{
+  color-scheme: light;
+  --navy:#283a90; --navy2:#1c2c72; --orange:#2bb6e8; --orange2:#8fe0f7;
+  --green:#1fae5b; --red:#e6432f; --amber:#f5a623;
+  --bg:#f4f6fb; --card:#ffffff; --line:#e6e9f2; --text:#1b2436; --muted:#6b7690;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);}
+.sectionbar{display:flex;gap:14px;padding:16px 22px;background:#0f1c4d;border-bottom:3px solid var(--orange);}
+.section-card{flex:1;display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:14px;cursor:pointer;background:rgba(255,255,255,.06);border:2px solid transparent;transition:background .15s,border-color .15s;}
+.section-card:hover{background:rgba(255,255,255,.12);}
+.section-card.active{background:linear-gradient(90deg,rgba(43,182,232,.22),rgba(255,156,74,.18));border-color:var(--orange);}
+.section-logo{width:46px;height:46px;flex:0 0 46px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+.section-logo svg{width:30px;height:30px;}
+.section-text{color:#fff;}
+.section-name{font-size:18px;font-weight:800;letter-spacing:.2px;}
+.section-sub{font-size:11px;color:#b9c3dd;letter-spacing:.3px;text-transform:uppercase;}
+.app{display:flex;min-height:100vh;}
+.sidebar{width:230px;flex:0 0 230px;background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:18px 12px;position:sticky;top:0;height:100vh;overflow-y:auto;}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 18px 8px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:12px;}
+.brand-badge{width:56px;height:42px;border-radius:9px;background:#ffffff;display:flex;align-items:center;justify-content:center;padding:5px;flex:0 0 56px;box-shadow:0 2px 6px rgba(0,0,0,.18);}
+.brand-badge svg{width:100%;height:100%;}
+.brand-name{font-weight:700;font-size:15px;letter-spacing:.3px;}
+.brand-sub{font-size:10px;color:#b9c3dd;letter-spacing:.5px;}
+.navgroup-label{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#8ea0c9;margin:14px 8px 6px;}
+.navitem{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:9px;cursor:pointer;font-size:13px;color:#dbe3f5;margin-bottom:2px;}
+.navitem:hover{background:rgba(255,255,255,.08);}
+.navitem.active{background:linear-gradient(90deg,var(--orange),#ff9c4a);color:#2b1200;font-weight:700;}
+.navitem .dot{width:7px;height:7px;border-radius:50%;background:#8ea0c9;flex:0 0 7px;}
+.navitem.active .dot{background:#2b1200;}
+.navitem.star{background:rgba(255,122,26,.15);border:1px solid rgba(255,122,26,.5);}
+.main{flex:1;min-width:0;}
+.topbar{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,#fff,#fff8f2);border-bottom:1px solid var(--line);padding:14px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.topbar h1{font-size:18px;margin:0;color:var(--navy);flex:0 0 auto;}
+.topbar .meta{font-size:12px;color:var(--muted);}
+.gsearch-wrap{position:relative;flex:1 1 340px;max-width:420px;}
+.gsearch-wrap input{width:100%;padding:9px 14px;border-radius:20px;border:1px solid var(--line);font-size:12.5px;background:#fff;}
+.gsearch-wrap input:focus{outline:2px solid var(--orange2);border-color:var(--orange);}
+.gsearch-results{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(20,30,60,.16);max-height:420px;overflow-y:auto;z-index:30;padding:6px;}
+.gs-summary{padding:8px 10px;font-size:12px;color:var(--navy);background:#f0f7ff;border-radius:8px;margin-bottom:4px;}
+.gs-row{padding:8px 10px;border-radius:8px;cursor:pointer;}
+.gs-row:hover{background:#f6f8fd;}
+.gs-row-main{font-size:12.5px;font-weight:700;color:var(--text);}
+.gs-row-sub{font-size:11px;color:var(--muted);margin-top:1px;}
+.gs-empty,.gs-more{padding:10px;font-size:12px;color:var(--muted);text-align:center;}
+.btn{border:none;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;background:var(--navy);color:#fff;}
+.btn.orange{background:linear-gradient(90deg,var(--orange),#ff9c4a);color:#2b1200;}
+.content{padding:22px 26px 60px;}
+.hero{background:linear-gradient(120deg,var(--navy) 0%,#1b3a66 55%,var(--orange) 160%);border-radius:18px;padding:22px 26px;color:#fff;margin-bottom:20px;position:relative;overflow:hidden;}
+.hero:before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,178,107,.55),transparent 70%);}
+.hero h2{margin:0 0 4px;font-size:20px;}
+.hero p{margin:0;font-size:12.5px;color:#dfe7fb;max-width:700px;}
+.banner{background:#fff7ea;border:1px solid #ffdca6;color:#8a5a00;padding:10px 16px;border-radius:10px;font-size:12.5px;margin-bottom:18px;}
+.banner.ok{background:#eefaf0;border-color:#bfe8c8;color:#155724;}
+.grid{display:grid;gap:16px;}
+.grid.kpi{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));}
+.grid.cols2{grid-template-columns:1fr 1fr;}
+.grid.cols3{grid-template-columns:1fr 1fr 1fr;}
+@media(max-width:1100px){.grid.cols2,.grid.cols3{grid-template-columns:1fr;}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 1px 3px rgba(20,30,60,.04);}
+.kpi .num{font-size:26px;font-weight:800;color:var(--navy);}
+.kpi .lbl{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-top:2px;}
+.kpi .sub{font-size:11px;color:var(--orange);font-weight:700;margin-top:6px;}
+.section-title{font-size:14px;font-weight:800;color:var(--navy);margin:22px 0 10px;display:flex;align-items:center;gap:8px;}
+.section-title .tag{background:var(--orange);color:#2b1200;font-size:10px;padding:2px 8px;border-radius:20px;font-weight:800;}
+table.dt{width:100%;border-collapse:collapse;font-size:12.5px;}
+table.dt th{text-align:left;padding:8px 10px;background:#f6f8fd;color:var(--navy);font-size:11px;text-transform:uppercase;letter-spacing:.3px;border-bottom:2px solid var(--line);position:sticky;top:0;}
+table.dt td{padding:7px 10px;border-bottom:1px solid var(--line);}
+table.dt tr:hover td{background:#fbfbff;}
+.rank1{background:linear-gradient(90deg,#eaffef,transparent);}
+.ranklast{background:linear-gradient(90deg,#fff0ee,transparent);}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10.5px;font-weight:800;}
+.badge.green{background:#e2f9e9;color:#0f8a3e;}
+.badge.red{background:#fde6e3;color:#c62f1c;}
+.badge.grey{background:#eef0f6;color:#6b7690;}
+.blink-green{animation:pulseG 1.3s infinite;}
+.blink-red{animation:pulseR 1.3s infinite;}
+@keyframes pulseG{0%,100%{box-shadow:0 0 0 0 rgba(31,174,91,.55);}50%{box-shadow:0 0 0 6px rgba(31,174,91,0);}}
+@keyframes pulseR{0%,100%{box-shadow:0 0 0 0 rgba(230,67,47,.55);}50%{box-shadow:0 0 0 6px rgba(230,67,47,0);}}
+.chart-wrap{position:relative;height:260px;}
+.chart-wrap canvas{cursor:pointer;}
+.chart-wrap.tall{height:340px;}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+select,input[type=text]{padding:7px 10px;border-radius:8px;border:1px solid var(--line);font-size:12.5px;background:#fff;}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#f6f8fd;border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:11.5px;color:var(--navy);font-weight:600;}
+.hidden{display:none !important;}
+.mapwrap{position:relative;width:100%;height:520px;border-radius:14px;overflow:visible;border:1px solid var(--line);background:#eaf0fb;}
+.mapdot{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--orange);border:2px solid #fff;box-shadow:0 0 0 2px rgba(255,122,26,.4);cursor:pointer;transform:translate(-50%,-50%);}
+.mapdot.gz{background:var(--green);box-shadow:0 0 0 2px rgba(31,174,91,.4);}
+.popup{position:absolute;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:12px;box-shadow:0 8px 24px rgba(20,30,60,.18);width:230px;z-index:20;}
+.popup h4{margin:0 0 6px;font-size:13px;color:var(--navy);}
+.popup .row{display:flex;justify-content:space-between;margin-bottom:3px;color:var(--muted);}
+.popup .row b{color:var(--text);}
+.popup button{margin-top:8px;width:100%;}
+.modal-bg{position:fixed;inset:0;background:rgba(10,15,30,.5);display:flex;align-items:center;justify-content:center;z-index:50;}
+.modal{background:#fff;border-radius:16px;padding:22px 26px;max-width:720px;width:92%;max-height:82vh;overflow:auto;}
+.modal h3{margin-top:0;color:var(--navy);}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:12.5px;}
+.detail-grid .k{color:var(--muted);}
+.detail-grid .v{font-weight:600;color:var(--text);}
+.closebtn{float:right;cursor:pointer;font-size:18px;color:var(--muted);}
+.searchbar{margin-bottom:12px;}
+.legend-row{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:8px;}
+.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px;}
+.loading{padding:60px;text-align:center;color:var(--muted);}
+::-webkit-scrollbar{width:9px;height:9px;}
+::-webkit-scrollbar-thumb{background:#c8d0e4;border-radius:6px;}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js" integrity="sha384-iU8HYtnGQ8Cy4zl7gbNMOhsDTTKX02BTXptVP/vqAWIaTfM7isw76iyZCsjL2eVi" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="sectionbar" id="sectionbar">
+  <div class="section-card active" data-section="installation">
+    <div class="section-logo"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6" stroke="#283a90" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12h.01M12 12h.01M15 12h.01" stroke="#2bb6e8" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="section-text"><div class="section-name">🏗️ CHS Installation</div><div class="section-sub">Onboarding · Clusters · Technical</div></div>
+  </div>
+  <div class="section-card" data-section="meetings">
+    <div class="section-logo"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="5" width="18" height="16" rx="2" stroke="#283a90" stroke-width="1.8"/><path d="M3 9h18M8 3v4M16 3v4" stroke="#283a90" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="14" r="1.4" fill="#2bb6e8"/><circle cx="12" cy="14" r="1.4" fill="#2bb6e8"/><circle cx="16" cy="14" r="1.4" fill="#2bb6e8"/></svg></div>
+    <div class="section-text"><div class="section-name">🗓️ Meeting Tracker</div><div class="section-sub">Fresh · Followup · BDM Activity</div></div>
+  </div>
+  <div class="section-card" data-section="thane">
+    <div class="section-logo"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z" stroke="#283a90" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9" r="2.6" fill="#2bb6e8"/></svg></div>
+    <div class="section-text"><div class="section-name">📍 Thane Leads</div><div class="section-sub">Pincode · BDM · Capacity</div></div>
+  </div>
+</div>
+<div class="app">
+  <div class="sidebar">
+    <div class="brand">
+      <div class="brand-badge" id="logoBadge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="60 175 880 620">
+<path style="fill:#28398f" d="M 91.671875 522.839844 C 100.027344 529.507812 108.746094 533.097656 119.257812 533.097656 C 131.460938 533.097656 138.757812 527.96875 138.757812 519.886719 C 138.757812 511.921875 133.117188 507.050781 115.921875 503.59375 C 87.054688 497.683594 72.679688 483.050781 72.679688 460.984375 C 72.679688 438.679688 91.804688 422.253906 120.675781 422.253906 C 146.980469 422.253906 163.644531 434.953125 170.328125 455.089844 C 172.125 460.609375 168.910156 464.199219 163.132812 464.199219 L 146.195312 464.199219 C 141.460938 464.199219 139.273438 461.890625 136.84375 457.789062 C 133.886719 453.039062 129.015625 450.472656 122.46875 450.472656 C 114.128906 450.472656 107.191406 454.695312 107.191406 461.511719 C 107.191406 468.558594 113.480469 474.335938 128.382812 477.410156 C 159.167969 483.703125 173.269531 497.820312 173.269531 520.261719 C 173.269531 543.746094 153.644531 561.332031 120.675781 561.332031 C 103.101562 561.332031 88.472656 553.761719 75.894531 539.507812 C 72.4375 535.675781 72.816406 531.695312 76.164062 527.96875 L 80.132812 523.476562 C 83.601562 519.492188 87.445312 519.371094 91.671875 522.839844 "/>
+<path style="fill:#28398f" d="M 253.222656 530.148438 C 275.035156 530.148438 291.714844 513.480469 291.714844 491.792969 C 291.714844 470.222656 275.035156 453.421875 253.222656 453.421875 C 231.550781 453.421875 214.867188 470.222656 214.867188 491.792969 C 214.867188 513.480469 231.550781 530.148438 253.222656 530.148438 M 253.222656 422.257812 C 295.578125 422.257812 327.011719 452.90625 327.011719 491.792969 C 327.011719 530.660156 295.578125 561.324219 253.222656 561.324219 C 211.007812 561.324219 179.4375 530.660156 179.4375 491.792969 C 179.4375 452.90625 211.007812 422.257812 253.222656 422.257812 "/>
+<path style="fill:#28398f" d="M 344.898438 370.921875 L 363.769531 370.921875 C 369.035156 370.921875 371.972656 373.878906 371.972656 379.140625 L 371.972656 550.035156 C 371.972656 555.296875 369.035156 558.253906 363.769531 558.253906 L 344.898438 558.253906 C 339.636719 558.253906 336.695312 555.296875 336.695312 550.035156 L 336.695312 379.140625 C 336.695312 373.878906 339.636719 370.921875 344.898438 370.921875 "/>
+<path style="fill:#28398f" d="M 453.664062 530.148438 C 474.175781 530.148438 490.363281 513.480469 490.363281 491.792969 C 490.363281 470.222656 474.175781 453.421875 453.664062 453.421875 C 433.242188 453.421875 417.34375 470.222656 417.34375 491.792969 C 417.34375 513.480469 433.242188 530.148438 453.664062 530.148438 M 446.09375 422.257812 C 464.6875 422.257812 479.710938 429.421875 490.363281 441.230469 L 490.363281 433.539062 C 490.363281 428.277344 493.300781 425.335938 498.566406 425.335938 L 517.042969 425.335938 C 522.308594 425.335938 525.25 428.277344 525.25 433.539062 L 525.25 550.027344 C 525.25 555.292969 522.308594 558.246094 517.042969 558.246094 L 498.566406 558.246094 C 493.300781 558.246094 490.363281 555.292969 490.363281 550.027344 L 490.363281 542.347656 C 479.710938 554.144531 464.6875 561.324219 446.09375 561.324219 C 409.003906 561.324219 381.929688 530.660156 381.929688 491.792969 C 381.929688 452.90625 409.003906 422.257812 446.09375 422.257812 "/>
+<path style="fill:#28398f" d="M 579.1875 487.816406 L 579.1875 550.035156 C 579.1875 555.296875 576.246094 558.253906 570.984375 558.253906 L 552.113281 558.253906 C 546.851562 558.253906 543.910156 555.296875 543.910156 550.035156 L 543.910156 433.53125 C 543.910156 428.28125 546.851562 425.328125 552.113281 425.328125 L 570.984375 425.328125 C 576.246094 425.328125 579.1875 428.28125 579.1875 433.53125 L 579.1875 441.617188 C 587.664062 430.316406 599.460938 422.25 614.726562 422.25 C 616.535156 422.25 618.328125 422.371094 619.988281 422.761719 C 624.738281 423.652344 626.65625 427.511719 626.277344 432.25 L 625.117188 447.136719 C 624.617188 452.65625 621.269531 454.707031 615.628906 453.804688 C 613.699219 453.5625 611.902344 453.425781 610.246094 453.425781 C 593.304688 453.425781 579.1875 467.152344 579.1875 487.816406 "/>
+<path style="fill:#28398f" d="M 91.390625 686.886719 C 99.699219 693.535156 108.402344 697.140625 118.902344 697.140625 C 131.058594 697.140625 138.34375 692.015625 138.34375 683.957031 C 138.34375 676.011719 132.71875 671.152344 115.582031 667.699219 C 86.773438 661.816406 72.445312 647.21875 72.445312 625.210938 C 72.445312 602.960938 91.511719 586.582031 120.304688 586.582031 C 146.53125 586.582031 163.171875 599.238281 169.820312 619.328125 C 171.617188 624.832031 168.417969 628.40625 162.671875 628.40625 L 145.765625 628.40625 C 141.027344 628.40625 138.855469 626.113281 136.429688 622.011719 C 133.488281 617.277344 128.628906 614.726562 122.097656 614.726562 C 113.773438 614.726562 106.863281 618.9375 106.863281 625.722656 C 106.863281 632.765625 113.140625 638.527344 127.980469 641.589844 C 158.691406 647.863281 172.777344 661.9375 172.777344 684.335938 C 172.777344 707.761719 153.199219 725.285156 120.304688 725.285156 C 102.777344 725.285156 88.175781 717.730469 75.644531 703.535156 C 72.203125 699.691406 72.582031 695.722656 75.914062 692.015625 L 79.867188 687.535156 C 83.320312 683.566406 87.164062 683.429688 91.390625 686.886719 "/>
+<path style="fill:#28398f" d="M 250.46875 694.191406 C 270.9375 694.191406 287.074219 677.539062 287.074219 655.925781 C 287.074219 634.433594 270.9375 617.675781 250.46875 617.675781 C 230.121094 617.675781 214.269531 634.433594 214.269531 655.925781 C 214.269531 677.539062 230.121094 694.191406 250.46875 694.191406 M 242.929688 586.574219 C 261.480469 586.574219 276.457031 593.738281 287.074219 605.503906 L 287.074219 597.824219 C 287.074219 592.589844 290.019531 589.636719 295.265625 589.636719 L 313.683594 589.636719 C 318.933594 589.636719 321.871094 592.589844 321.871094 597.824219 L 321.871094 773.390625 C 321.871094 778.640625 318.933594 781.582031 313.683594 781.582031 L 295.265625 781.582031 C 290.019531 781.582031 287.074219 778.640625 287.074219 773.390625 L 287.074219 706.347656 C 276.457031 718.113281 261.480469 725.292969 242.929688 725.292969 C 205.945312 725.292969 178.945312 694.6875 178.945312 655.925781 C 178.945312 617.164062 205.945312 586.574219 242.929688 586.574219 "/>
+<path style="fill:#28398f" d="M 337.847656 671.667969 L 337.847656 597.820312 C 337.847656 592.589844 340.789062 589.648438 346.035156 589.648438 L 364.84375 589.648438 C 370.09375 589.648438 373.035156 592.589844 373.035156 597.820312 L 373.035156 667.960938 C 373.035156 682.664062 384.558594 694.1875 398.117188 694.1875 C 414.753906 694.1875 428.195312 681.140625 428.195312 660.28125 L 428.195312 597.820312 C 428.195312 592.589844 431.136719 589.648438 436.382812 589.648438 L 455.191406 589.648438 C 460.441406 589.648438 463.382812 592.589844 463.382812 597.820312 L 463.382812 714.023438 C 463.382812 719.257812 460.441406 722.214844 455.191406 722.214844 L 436.382812 722.214844 C 431.136719 722.214844 428.195312 719.257812 428.195312 714.023438 L 428.195312 707.492188 C 418.84375 718.621094 405.539062 725.289062 390.441406 725.289062 C 359.355469 725.289062 337.847656 703.78125 337.847656 671.667969 "/>
+<path style="fill:#28398f" d="M 544.867188 694.191406 C 565.335938 694.191406 581.476562 677.539062 581.476562 655.925781 C 581.476562 634.433594 565.335938 617.675781 544.867188 617.675781 C 524.519531 617.675781 508.667969 634.433594 508.667969 655.925781 C 508.667969 677.539062 524.519531 694.191406 544.867188 694.191406 M 537.328125 586.574219 C 555.863281 586.574219 570.855469 593.738281 581.476562 605.503906 L 581.476562 597.824219 C 581.476562 592.589844 584.414062 589.636719 589.664062 589.636719 L 608.082031 589.636719 C 613.332031 589.636719 616.273438 592.589844 616.273438 597.824219 L 616.273438 714.011719 C 616.273438 719.257812 613.332031 722.199219 608.082031 722.199219 L 589.664062 722.199219 C 584.414062 722.199219 581.476562 719.257812 581.476562 714.011719 L 581.476562 706.347656 C 570.855469 718.113281 555.863281 725.292969 537.328125 725.292969 C 500.34375 725.292969 473.34375 694.6875 473.34375 655.925781 C 473.34375 617.164062 500.34375 586.574219 537.328125 586.574219 "/>
+<path style="fill:#28398f" d="M 670.113281 651.960938 L 670.113281 714.011719 C 670.113281 719.261719 667.1875 722.203125 661.9375 722.203125 L 643.113281 722.203125 C 637.867188 722.203125 634.925781 719.261719 634.925781 714.011719 L 634.925781 597.828125 C 634.925781 592.578125 637.867188 589.636719 643.113281 589.636719 L 661.9375 589.636719 C 667.1875 589.636719 670.113281 592.578125 670.113281 597.828125 L 670.113281 605.882812 C 678.574219 594.628906 690.339844 586.578125 705.574219 586.578125 C 707.355469 586.578125 709.148438 586.699219 710.808594 587.074219 C 715.558594 587.980469 717.476562 591.824219 717.082031 596.546875 L 715.9375 611.402344 C 715.425781 616.894531 712.089844 618.945312 706.464844 618.054688 C 704.550781 617.785156 702.753906 617.675781 701.09375 617.675781 C 684.203125 617.675781 670.113281 631.359375 670.113281 651.960938 "/>
+<path style="fill:#28398f" d="M 748.816406 641.339844 L 817.640625 641.339844 C 813.824219 625.59375 801.273438 614.597656 784.125 614.597656 C 767.488281 614.597656 753.535156 625.21875 748.816406 641.339844 M 787.578125 697.253906 C 802.8125 697.253906 814.578125 692.910156 825.195312 684.585938 C 829.296875 681.386719 833.265625 681.523438 836.839844 685.097656 L 843.113281 691.371094 C 846.824219 695.082031 847.09375 699.304688 843.371094 703.015625 C 829.554688 716.199219 811.890625 725.277344 787.699219 725.277344 C 742.402344 725.277344 712.328125 694.691406 712.328125 655.925781 C 712.328125 617.148438 743.308594 586.574219 784.378906 586.574219 C 824.953125 586.574219 853.867188 616.636719 853.867188 653.621094 C 853.867188 655.292969 853.734375 657.207031 853.613281 659.003906 C 853.097656 663.980469 849.765625 666.410156 844.773438 666.410156 L 747.910156 666.410156 C 750.988281 684.855469 766.339844 697.253906 787.578125 697.253906 "/>
+<path style="fill:#44b8ea" d="M 704.523438 238.355469 L 704.523438 205.429688 C 704.523438 198.503906 697.765625 193.484375 691.203125 195.667969 C 675.472656 200.890625 660.554688 208.265625 646.84375 217.617188 C 644.070312 219.5 642.472656 222.683594 642.472656 226.046875 L 642.472656 238.355469 C 642.472656 243.996094 647.042969 248.582031 652.683594 248.582031 L 694.296875 248.582031 C 699.953125 248.582031 704.523438 243.996094 704.523438 238.355469 "/>
+<path style="fill:#44b8ea" d="M 778.878906 238.355469 L 778.878906 198.054688 C 778.878906 192.835938 774.941406 188.503906 769.769531 187.871094 C 755.214844 186.0625 740.476562 186.0625 725.90625 187.871094 C 720.75 188.503906 716.8125 192.835938 716.8125 198.054688 L 716.8125 238.355469 C 716.8125 243.996094 721.382812 248.582031 727.023438 248.582031 L 768.636719 248.582031 C 774.292969 248.582031 778.878906 243.996094 778.878906 238.355469 "/>
+<path style="fill:#44b8ea" d="M 853.203125 238.355469 L 853.203125 226.046875 C 853.203125 222.683594 851.605469 219.5 848.828125 217.617188 C 835.132812 208.265625 820.203125 200.890625 804.484375 195.667969 C 797.90625 193.484375 791.152344 198.503906 791.152344 205.429688 L 791.152344 238.355469 C 791.152344 244.011719 795.722656 248.582031 801.363281 248.582031 L 842.976562 248.582031 C 848.632812 248.582031 853.203125 243.996094 853.203125 238.355469 "/>
+<path style="fill:#44b8ea" d="M 619.960938 260.863281 L 607.652344 260.863281 C 604.289062 260.863281 601.105469 262.460938 599.207031 265.234375 C 589.871094 278.945312 582.496094 293.863281 577.261719 309.59375 C 575.074219 316.15625 580.109375 322.914062 587.035156 322.914062 L 619.960938 322.914062 C 625.601562 322.914062 630.1875 318.359375 630.1875 312.703125 L 630.1875 271.089844 C 630.1875 265.449219 625.601562 260.863281 619.960938 260.863281 "/>
+<path style="fill:#44b8ea" d="M 652.691406 260.863281 L 694.304688 260.863281 C 699.960938 260.863281 704.53125 265.449219 704.53125 271.089844 L 704.53125 312.703125 C 704.53125 318.359375 699.960938 322.914062 694.304688 322.914062 L 652.691406 322.914062 C 647.050781 322.914062 642.464844 318.359375 642.464844 312.703125 L 642.464844 271.089844 C 642.464844 265.449219 647.050781 260.863281 652.691406 260.863281 "/>
+<path style="fill:#44b8ea" d="M 727.03125 260.863281 L 768.644531 260.863281 C 774.300781 260.863281 778.871094 265.449219 778.871094 271.089844 L 778.871094 312.703125 C 778.871094 318.359375 774.300781 322.914062 768.644531 322.914062 L 727.03125 322.914062 C 721.390625 322.914062 716.804688 318.359375 716.804688 312.703125 L 716.804688 271.089844 C 716.804688 265.449219 721.390625 260.863281 727.03125 260.863281 "/>
+<path style="fill:#44b8ea" d="M 619.960938 335.203125 L 579.660156 335.203125 C 574.441406 335.203125 570.109375 339.140625 569.460938 344.3125 C 567.667969 358.867188 567.667969 373.605469 569.460938 388.160156 C 570.109375 393.332031 574.441406 397.269531 579.660156 397.269531 L 619.960938 397.269531 C 625.601562 397.269531 630.1875 392.699219 630.1875 387.042969 L 630.1875 345.429688 C 630.1875 339.789062 625.601562 335.203125 619.960938 335.203125 "/>
+<path style="fill:#44b8ea" d="M 652.691406 335.203125 L 694.304688 335.203125 C 699.960938 335.203125 704.53125 339.789062 704.53125 345.429688 L 704.53125 387.042969 C 704.53125 392.699219 699.960938 397.269531 694.304688 397.269531 L 652.691406 397.269531 C 647.050781 397.269531 642.464844 392.699219 642.464844 387.042969 L 642.464844 345.429688 C 642.464844 339.789062 647.050781 335.203125 652.691406 335.203125 "/>
+<path style="fill:#44b8ea" d="M 727.03125 335.203125 L 768.644531 335.203125 C 774.300781 335.203125 778.871094 339.789062 778.871094 345.429688 L 778.871094 387.042969 C 778.871094 392.699219 774.300781 397.269531 768.644531 397.269531 L 727.03125 397.269531 C 721.390625 397.269531 716.804688 392.699219 716.804688 387.042969 L 716.804688 345.429688 C 716.804688 339.789062 721.390625 335.203125 727.03125 335.203125 "/>
+<path style="fill:#44b8ea" d="M 801.371094 335.203125 L 842.984375 335.203125 C 848.640625 335.203125 853.226562 339.789062 853.226562 345.429688 L 853.226562 387.042969 C 853.226562 392.699219 848.640625 397.269531 842.984375 397.269531 L 801.371094 397.269531 C 795.726562 397.269531 791.144531 392.699219 791.144531 387.042969 L 791.144531 345.429688 C 791.144531 339.789062 795.726562 335.203125 801.371094 335.203125 "/>
+<path style="fill:#44b8ea" d="M 875.710938 397.257812 L 916.011719 397.257812 C 921.230469 397.257812 925.558594 393.335938 926.207031 388.148438 C 928.003906 373.609375 928.003906 358.871094 926.207031 344.300781 C 925.558594 339.128906 921.230469 335.207031 916.011719 335.207031 L 875.710938 335.207031 C 870.070312 335.207031 865.484375 339.777344 865.484375 345.417969 L 865.484375 387.03125 C 865.484375 392.6875 870.070312 397.257812 875.710938 397.257812 "/>
+<path style="fill:#44b8ea" d="M 727.03125 409.542969 L 768.644531 409.542969 C 774.300781 409.542969 778.871094 414.125 778.871094 419.769531 L 778.871094 461.382812 C 778.871094 467.039062 774.300781 471.609375 768.644531 471.609375 L 727.03125 471.609375 C 721.390625 471.609375 716.804688 467.039062 716.804688 461.382812 L 716.804688 419.769531 C 716.804688 414.125 721.390625 409.542969 727.03125 409.542969 "/>
+<path style="fill:#44b8ea" d="M 801.371094 409.542969 L 842.984375 409.542969 C 848.640625 409.542969 853.226562 414.125 853.226562 419.769531 L 853.226562 461.382812 C 853.226562 467.039062 848.640625 471.609375 842.984375 471.609375 L 801.371094 471.609375 C 795.726562 471.609375 791.144531 467.039062 791.144531 461.382812 L 791.144531 419.769531 C 791.144531 414.125 795.726562 409.542969 801.371094 409.542969 "/>
+<path style="fill:#44b8ea" d="M 875.710938 471.613281 L 888.015625 471.613281 C 891.382812 471.613281 894.578125 470 896.464844 467.222656 C 905.800781 453.527344 913.175781 438.597656 918.410156 422.878906 C 920.597656 416.304688 915.558594 409.546875 908.636719 409.546875 L 875.710938 409.546875 C 870.070312 409.546875 865.484375 414.117188 865.484375 419.757812 L 865.484375 461.371094 C 865.484375 467.027344 870.070312 471.613281 875.710938 471.613281 "/>
+<path style="fill:#44b8ea" d="M 642.46875 494.105469 L 642.46875 506.429688 C 642.46875 509.777344 644.066406 512.972656 646.839844 514.859375 C 660.550781 524.195312 675.46875 531.570312 691.199219 536.804688 C 697.761719 538.992188 704.519531 533.953125 704.519531 527.046875 L 704.519531 494.105469 C 704.519531 488.464844 699.964844 483.878906 694.308594 483.878906 L 652.691406 483.878906 C 647.050781 483.878906 642.46875 488.464844 642.46875 494.105469 "/>
+<path style="fill:#44b8ea" d="M 716.808594 494.105469 L 716.808594 534.40625 C 716.808594 539.625 720.746094 543.953125 725.917969 544.601562 C 740.472656 546.398438 755.210938 546.398438 769.765625 544.601562 C 774.9375 543.953125 778.875 539.625 778.875 534.40625 L 778.875 494.105469 C 778.875 488.464844 774.304688 483.878906 768.648438 483.878906 L 727.035156 483.878906 C 721.394531 483.878906 716.808594 488.464844 716.808594 494.105469 "/>
+<path style="fill:#44b8ea" d="M 791.148438 494.105469 L 791.148438 527.046875 C 791.148438 533.953125 797.90625 538.992188 804.480469 536.804688 C 820.199219 531.570312 835.128906 524.195312 848.824219 514.859375 C 851.601562 512.972656 853.199219 509.777344 853.199219 506.429688 L 853.199219 494.105469 C 853.199219 488.464844 848.644531 483.878906 842.988281 483.878906 L 801.375 483.878906 C 795.734375 483.878906 791.148438 488.464844 791.148438 494.105469 "/>
+</svg></div>
+      <div>
+        <div class="brand-name">Solarsquare</div>
+        <div class="brand-sub">CHS INSTALLATION OPS</div>
+      </div>
+    </div>
+    <div id="navInstallation">
+    <div class="navgroup-label">Spotlight</div>
+    <div class="navitem star active" data-tab="abusalim"><span class="dot"></span>👤 Abu Salim — My Overview</div>
+    <div class="navitem star" data-tab="central"><span class="dot"></span>Central Cluster (My Cluster)</div>
+    <div class="navgroup-label">Mumbai</div>
+    <div class="navitem" data-tab="mumbai"><span class="dot"></span>Mumbai Overview</div>
+    <div class="navitem" data-tab="clusterx"><span class="dot"></span>Cluster Explorer</div>
+    <div class="navitem" data-tab="bdm"><span class="dot"></span>BDM Leaderboard</div>
+    <div class="navitem" data-tab="pincode"><span class="dot"></span>Pincode Leaderboard</div>
+    <div class="navitem" data-tab="floors"><span class="dot"></span>Highest Floor CHS</div>
+    <div class="navitem" data-tab="capacity"><span class="dot"></span>Highest Capacity CHS</div>
+    <div class="navgroup-label">Technical Breakdown</div>
+    <div class="navitem" data-tab="mms"><span class="dot"></span>Penetrative / Shed</div>
+    <div class="navitem" data-tab="discom"><span class="dot"></span>Discom Level</div>
+    <div class="navitem" data-tab="moduletech"><span class="dot"></span>TopCon vs Mono PERC</div>
+    <div class="navitem" data-tab="dcr"><span class="dot"></span>DCR vs Non-DCR</div>
+    <div class="navitem" data-tab="metermerging"><span class="dot"></span>Meter Merging</div>
+    <div class="navitem" data-tab="payment"><span class="dot"></span>Opex / Capex / EMI</div>
+    <div class="navitem" data-tab="inverter"><span class="dot"></span>String vs SolarEdge</div>
+    <div class="navitem" data-tab="goodzero"><span class="dot"></span>Good Zero</div>
+    <div class="navgroup-label">Explore</div>
+    <div class="navitem" data-tab="map"><span class="dot"></span>Presence Map</div>
+    <div class="navitem" data-tab="projects"><span class="dot"></span>Project Details</div>
+    </div>
+    <div id="navMeetings" style="display:none;">
+    <div class="navgroup-label">Overview</div>
+    <div class="navitem star" data-tab="mt_overview"><span class="dot"></span>BDM Overview (Fresh/Followup/Resched.)</div>
+    <div class="navitem" data-tab="mt_maxsociety"><span class="dot"></span>Max Met Society</div>
+    <div class="navitem" data-tab="mt_area"><span class="dot"></span>Area-wise Meetings</div>
+    <div class="navgroup-label">Time-wise</div>
+    <div class="navitem" data-tab="mt_day"><span class="dot"></span>Day Wise</div>
+    <div class="navitem" data-tab="mt_week"><span class="dot"></span>Week Wise</div>
+    <div class="navitem" data-tab="mt_month"><span class="dot"></span>Month Wise</div>
+    <div class="navitem" data-tab="mt_quarter"><span class="dot"></span>Quarterly</div>
+    <div class="navitem" data-tab="mt_year"><span class="dot"></span>Yearly</div>
+    <div class="navgroup-label">Comparisons</div>
+    <div class="navitem" data-tab="mt_cmpmonth"><span class="dot"></span>This Month vs Last Month</div>
+    <div class="navitem" data-tab="mt_cmpquarter"><span class="dot"></span>This Quarter vs Last Quarter</div>
+    <div class="navitem" data-tab="mt_cmpyear"><span class="dot"></span>This Year vs Last Year</div>
+    <div class="navgroup-label">Explore</div>
+    <div class="navitem" data-tab="mt_log"><span class="dot"></span>Meeting Log</div>
+    </div>
+    <div id="navThane" style="display:none;">
+    <div class="navgroup-label">Overview</div>
+    <div class="navitem star" data-tab="th_overview"><span class="dot"></span>Lifetime Overview</div>
+    <div class="navitem" data-tab="th_region"><span class="dot"></span>Region-wise Leads</div>
+    <div class="navitem" data-tab="th_bdm"><span class="dot"></span>BDM Leaderboard</div>
+    <div class="navitem" data-tab="th_pincode"><span class="dot"></span>Pincode Leaderboard</div>
+    <div class="navgroup-label">Spotlights</div>
+    <div class="navitem" data-tab="th_maxpincode"><span class="dot"></span>Max Contributing Pincode</div>
+    <div class="navitem" data-tab="th_capacity"><span class="dot"></span>Capacity Leaderboard</div>
+    <div class="navgroup-label">Explore</div>
+    <div class="navitem" data-tab="th_detail"><span class="dot"></span>BDM × Pincode Log</div>
+    </div>
+  </div>
+  <div class="main">
+    <div class="topbar">
+      <h1 id="pageTitle">Central Cluster Spotlight</h1>
+      <div class="gsearch-wrap" id="gsearchWrap">
+        <input type="text" id="globalSearch" placeholder="🔎 Search any pincode, society, BDM, cluster…" autocomplete="off">
+        <div class="gsearch-results" id="gsearchResults"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="meta" id="syncMeta">Loading live data…</span>
+        <button class="btn orange" id="refreshBtn">↻ Sync now</button>
+      </div>
+    </div>
+    <div class="content" id="content">
+      <div class="loading">Pulling the latest CHS HOTO data from Google Sheets…</div>
+    </div>
+  </div>
+</div>
+<div id="modalRoot"></div>
 
-![Status](https://img.shields.io/badge/status-active-brightgreen)
-![License](https://img.shields.io/badge/license-proprietary-lightgrey)
-![Made with](https://img.shields.io/badge/built%20with-HTML%20%2B%20Chart.js-2bb6e8)
+<script>
+/* ============================= CONFIG ============================= */
+const SHEET_FILE_ID = "1h3-4EJ3uMb3BcKxuxJ1ZRqCrZvdSFN3ShkEK4DxagVc";
+const DRIVE_TOOL = "mcp__f8eb6c56-5bb6-4b37-81f1-84cf9d077955__download_file_content";
+/* Meeting Tracker source sheet (BD-wise meeting log: Date/Month/Week/Days/BD Name/Society
+   Name/Capacity/Location/Meeting Type/Number of Followup/MOM Posted/Group Update/Remark/
+   Capacity Type). MOM Posted + Group Update are intentionally never surfaced anywhere in
+   this dashboard — parsed and then ignored, per your instruction. */
+const MEETING_SHEET_FILE_ID = "1Q2feU6tiXvndoubKOhRgxodmmHydlFVJRcpaCsLvH2U";
 
-A single-file, no-build-step dashboard with two sections, switchable from the bar at the top:
+/* ---- GitHub Pages / outside-Cowork live sync ----
+   window.cowork only exists inside the Cowork runtime. On GitHub Pages (or any static
+   host) there is no such object, so both fetch functions below fall back to fetching a
+   Google Sheets "Publish to web → CSV" link directly with the browser's own fetch() —
+   fully live, no backend, works the instant the sheet is edited. Fill these in once
+   each sheet has been published to web (File → Share → Publish to web → CSV):
+     Installation sheet: File → Share → Publish to web → pick the OPS Master sheet tab → CSV
+     Meeting sheet:      File → Share → Publish to web → pick the meeting-log tab → CSV
+   Until these are filled in, the GitHub Pages build will show a clear "not configured"
+   banner instead of hanging on "Loading…" forever — it will NOT silently fail. */
+const PUBLISHED_CSV_URL = "";           // installation sheet — paste the published CSV link here
+const MEETING_PUBLISHED_CSV_URL = "";   // meeting tracker sheet — paste the published CSV link here
+/* Thane Leads lifetime dashboard sheet. Its "BDM-Pincode Detail" tab (moved to be the
+   sheet's first/leftmost tab, same fix as the meeting sheet — Drive's CSV export always
+   grabs tab #1) is a pre-aggregated BDM×Pincode pivot: BDM, Pincode, Region, Total Leads,
+   Scheduled, Done, Conversion %, Total Capacity (kWp). Region-wise / BDM-wise / Pincode-wise
+   / capacity-wise views are all derived from this one tab client-side, exactly like the
+   sheet's own Region Summary / BDM Summary / Pincode Summary tabs — just live and clickable.
+   Note: only one tab per spreadsheet can be live-fetched this way (Drive's CSV export is
+   single-sheet only), so the "Sale Done" and "Raw Data" tabs aren't wired in — say the word
+   if you want Sale Done added as a static backfill or its own reordered fetch. */
+const THANE_SHEET_FILE_ID = "12GloChTvpKjRn5FAkr3P_qsSVsaBRgvCzog08P3PpTs";
+const THANE_PUBLISHED_CSV_URL = ""; // Thane Leads sheet — paste its published CSV link here for standalone hosting
+const IN_COWORK = typeof window.cowork !== "undefined";
 
-- **🏗️ CHS Installation** — Mumbai cluster bifurcation (Central / Western / Harbour line / SOBO), BDM and pincode leaderboards, technical breakdowns, a presence map, and a full project explorer, from Solarsquare's "OPS Master" sheet.
-- **🗓️ Meeting Tracker** — day/week/month/quarter/year meeting views, BDM overview (fresh/followup/rescheduled), max-met-society, area-wise breakdown, and month-vs-month / quarter-vs-quarter / year-vs-year comparisons, from the BD meeting log sheet.
+const CLUSTER_MAP = [{"pincode":"410209","cluster":"Mumbai Harbour line","manager":"Krunal","code":"MHL 01"},{"pincode":"410206","cluster":"Mumbai Harbour line","manager":"Krunal","code":"MHL 01"},{"pincode":"410210","cluster":"Mumbai Harbour line","manager":"Krunal","code":"MHL 01"},{"pincode":"400706","cluster":"Mumbai Harbour line","manager":"Krunal","code":"MHL 01"},{"pincode":"400071","cluster":"Mumbai Harbour line","manager":"Krunal","code":"MHL 01"},{"pincode":"400614","cluster":"Mumbai Harbour line","manager":"Krunal","code":"MHL 01"},{"pincode":"400074","cluster":"Mumbai Harbour line","manager":"Krunal","code":"MHL 01"},{"pincode":"400709","cluster":"Mumbai Harbour line","manager":"Krunal","code":"MHL 01"},{"pincode":"410207","cluster":"Mumbai Harbour line","manager":"Krunal","code":"MHL 01"},{"pincode":"410208","cluster":"Mumbai Harbour line","manager":"Krunal","code":"MHL 01"},{"pincode":"400701","cluster":"Mumbai Harbour line","manager":"Krunal","code":"MHL 01"},{"pincode":"400070","cluster":"Mumbai Central Line","manager":"Shyamwant Yadav","code":"MCL 01"},{"pincode":"421204","cluster":"Mumbai Central Line","manager":"Shyamwant Yadav","code":"MCL 01"},{"pincode":"421203","cluster":"Mumbai Central Line","manager":"Shyamwant Yadav","code":"MCL 01"},{"pincode":"421505","cluster":"Mumbai Central Line","manager":"Shyamwant Yadav","code":"MCL 01"},{"pincode":"400612","cluster":"Mumbai Central Line","manager":"Shyamwant Yadav","code":"MCL 01"},{"pincode":"400615","cluster":"Mumbai Central Line","manager":"Shyamwant Yadav","code":"MCL 01"},{"pincode":"421301","cluster":"Mumbai Central Line","manager":"Shyamwant Yadav","code":"MCL 01"},{"pincode":"400072","cluster":"Mumbai Central Line","manager":"Shyamwant Yadav","code":"MCL 01"},{"pincode":"400080","cluster":"Mumbai Central Line","manager":"Shyamwant Yadav","code":"MCL 01"},{"pincode":"400601","cluster":"Mumbai Central Line","manager":"Shyamwant Yadav","code":"MCL 01"},{"pincode":"421605","cluster":"Mumbai Central Line","manager":"Shyamwant Yadav","code":"MCL 01"},{"pincode":"400607","cluster":"Mumbai Central Line","manager":"Shyamwant Yadav","code":"MCL 01"},{"pincode":"410203","cluster":"Mumbai Central Line","manager":"Shyamwant Yadav","code":"MCL 01"},{"pincode":"400610","cluster":"Mumbai Central Line","manager":"Shyamwant Yadav","code":"MCL 01"},{"pincode":"400042","cluster":"Mumbai Central Line","manager":"Shyamwant Yadav","code":"MCL 01"},{"pincode":"421305","cluster":"Mumbai Central Line","manager":"Shyamwant Yadav","code":"MCL 01"},{"pincode":"400086","cluster":"Mumbai Central Line","manager":"Shyamwant Yadav","code":"MCL 01"},{"pincode":"421503","cluster":"Mumbai Central Line","manager":"Shyamwant Yadav","code":"MCL 01"},{"pincode":"400606","cluster":"Mumbai Central Line","manager":"Shyamwant Yadav","code":"MCL 01"},{"pincode":"400079","cluster":"Mumbai Central Line","manager":"Shyamwant Yadav","code":"MCL 01"},{"pincode":"421306","cluster":"Mumbai Central Line","manager":"Shyamwant Yadav","code":"MCL 01"},{"pincode":"400078","cluster":"Mumbai Central Line","manager":"Shyamwant Yadav","code":"MCL 01"},{"pincode":"400104","cluster":"Mumbai Western Line","manager":"Ankur Khare","code":"MWL 01"},{"pincode":"401303","cluster":"Mumbai Western Line","manager":"Ankur Khare","code":"MWL 01"},{"pincode":"401107","cluster":"Mumbai Western Line","manager":"Ankur Khare","code":"MWL 01"},{"pincode":"400068","cluster":"Mumbai Western Line","manager":"Ankur Khare","code":"MWL 01"},{"pincode":"400092","cluster":"Mumbai Western Line","manager":"Ankur Khare","code":"MWL 01"},{"pincode":"400065","cluster":"Mumbai Western Line","manager":"Ankur Khare","code":"MWL 01"},{"pincode":"400102","cluster":"Mumbai Western Line","manager":"Ankur Khare","code":"MWL 01"},{"pincode":"400050","cluster":"Mumbai Western Line","manager":"Ankur Khare","code":"MWL 01"},{"pincode":"400101","cluster":"Mumbai Western Line","manager":"Ankur Khare","code":"MWL 01"},{"pincode":"400059","cluster":"Mumbai Western Line","manager":"Ankur Khare","code":"MWL 01"},{"pincode":"400063","cluster":"Mumbai Western Line","manager":"Ankur Khare","code":"MWL 01"},{"pincode":"400066","cluster":"Mumbai Western Line","manager":"Ankur Khare","code":"MWL 01"},{"pincode":"400053","cluster":"Mumbai Western Line","manager":"Ankur Khare","code":"MWL 01"},{"pincode":"412308","cluster":"Pune North East","manager":"Ambadas Devkar","code":"PNE 01"},{"pincode":"414111","cluster":"Pune North East","manager":"Ambadas Devkar","code":"PNE 01"},{"pincode":"412216","cluster":"Pune North East","manager":"Ambadas Devkar","code":"PNE 01"},{"pincode":"411014","cluster":"Pune North East","manager":"Ambadas Devkar","code":"PNE 01"},{"pincode":"411048","cluster":"Pune North East","manager":"Ambadas Devkar","code":"PNE 01"},{"pincode":"410507","cluster":"Pune North East","manager":"Ambadas Devkar","code":"PNE 01"},{"pincode":"411036","cluster":"Pune North East","manager":"Ambadas Devkar","code":"PNE 01"},{"pincode":"412207","cluster":"Pune North East","manager":"Ambadas Devkar","code":"PNE 01"},{"pincode":"411060","cluster":"Pune North East","manager":"Ambadas Devkar","code":"PNE 01"},{"pincode":"411028","cluster":"Pune North East","manager":"Ambadas Devkar","code":"PNE 01"},{"pincode":"412307","cluster":"Pune North East","manager":"Ambadas Devkar","code":"PNE 01"},{"pincode":"411001","cluster":"Pune North East","manager":"Ambadas Devkar","code":"PNE 01"},{"pincode":"411040","cluster":"Pune North East","manager":"Ambadas Devkar","code":"PNE 01"},{"pincode":"411047","cluster":"Pune North East","manager":"Ambadas Devkar","code":"PNE 01"},{"pincode":"412105","cluster":"Pune North East","manager":"Ambadas Devkar","code":"PNE 01"},{"pincode":"411015","cluster":"Pune North East","manager":"Ambadas Devkar","code":"PNE 01"},{"pincode":"410502","cluster":"Pune North East","manager":"Ambadas Devkar","code":"PNE 01"},{"pincode":"411070","cluster":"Pune North East","manager":"Ambadas Devkar","code":"PNE 01"},{"pincode":"411017","cluster":"Pune North","manager":"Pravin Shinde","code":"PN 01"},{"pincode":"411062","cluster":"Pune North","manager":"Pravin Shinde","code":"PN 01"},{"pincode":"411028","cluster":"Pune North","manager":"Pravin Shinde","code":"PN 01"},{"pincode":"411057","cluster":"Pune North","manager":"Pravin Shinde","code":"PN 01"},{"pincode":"411044","cluster":"Pune North","manager":"Pravin Shinde","code":"PN 01"},{"pincode":"412114","cluster":"Pune North","manager":"Pravin Shinde","code":"PN 01"},{"pincode":"412101","cluster":"Pune North","manager":"Pravin Shinde","code":"PN 01"},{"pincode":"411021","cluster":"Pune South Central","manager":"Rahul Narkhdkar","code":"PSC 01"},{"pincode":"411038","cluster":"Pune South Central","manager":"Rahul Narkhdkar","code":"PSC 01"},{"pincode":"411015","cluster":"Pune South Central","manager":"Rahul Narkhdkar","code":"PSC 01"},{"pincode":"411037","cluster":"Pune South Central","manager":"Rahul Narkhdkar","code":"PSC 01"},{"pincode":"411009","cluster":"Pune South Central","manager":"Rahul Narkhdkar","code":"PSC 01"},{"pincode":"411058","cluster":"Pune South Central","manager":"Rahul Narkhdkar","code":"PSC 01"},{"pincode":"411023","cluster":"Pune South Central","manager":"Rahul Narkhdkar","code":"PSC 01"},{"pincode":"411052","cluster":"Pune South Central","manager":"Rahul Narkhdkar","code":"PSC 01"},{"pincode":"411046","cluster":"Pune South Central","manager":"Rahul Narkhdkar","code":"PSC 01"},{"pincode":"411060","cluster":"Pune South Central","manager":"Rahul Narkhdkar","code":"PSC 01"},{"pincode":"411043","cluster":"Pune South Central","manager":"Rahul Narkhdkar","code":"PSC 01"},{"pincode":"411033","cluster":"Pune West","manager":"Sagar Pawar","code":"PW 01"},{"pincode":"411057","cluster":"Pune West","manager":"Sagar Pawar","code":"PW 01"},{"pincode":"411027","cluster":"Pune West","manager":"Sagar Pawar","code":"PW 01"},{"pincode":"411007","cluster":"Pune West","manager":"Sagar Pawar","code":"PW 01"},{"pincode":"411045","cluster":"Pune West","manager":"Sagar Pawar","code":"PW 01"},{"pincode":"410501","cluster":"Pune West","manager":"Sagar Pawar","code":"PW 01"},{"pincode":"412101","cluster":"Pune West","manager":"Sagar Pawar","code":"PW 01"},{"pincode":"411016","cluster":"Pune West","manager":"Sagar Pawar","code":"PW 01"}];
+const PINCODE_TO_CLUSTER = {};
+CLUSTER_MAP.forEach(r=>{ if(!PINCODE_TO_CLUSTER[r.pincode]) PINCODE_TO_CLUSTER[r.pincode] = r; });
 
-## Contents
+/* District-level fallback, built from the District/Pincode/Area-Tag reference table you
+   provided. Only used when a pincode ISN'T already in the precise CLUSTER_MAP above — that
+   data (pulled from your sheet's own Cluster Mapping tab, real BDM territory assignments)
+   always wins when both exist, since it's more accurate than a district-wide generalisation. */
+const DISTRICT_PINCODES = {
+  "Mumbai City": ["400001","400002","400003","400004","400005","400006","400007","400008","400009","400010","400011","400012","400013","400014","400015","400016","400017","400018","400019","400020","400021","400022","400025","400026","400027","400028","400030","400031","400032","400033","400034","400035","400037"],
+  "Mumbai Suburban": ["400024","400029","400042","400043","400049","400050","400051","400052","400053","400054","400055","400056","400057","400058","400059","400060","400061","400063","400064","400065","400066","400067","400068","400069","400070","400071","400072","400074","400075","400076","400077","400078","400079","400080","400081","400082","400083","400084","400085","400086","400087","400088","400089","400091","400092","400093","400094","400095","400096","400097","400098","400099","400101","400102","400103","400104"],
+  "Thane": ["400601","400602","400603","400604","400605","400606","400607","400608","400610","400612","400614","400615","400701","400703","400705","400706","400708","400709","400710","401101","401106","401107","401204","421002","421004","421005","421101","421102","421103","421201","421202","421203","421204","421301","421302","421305","421306","421308","421311","421401","421402","421403","421501","421502","421503","421505","421506","421601","421602","421603","421605"],
+  "Raigad": ["400702","400704","400707","402101","402102","402103","402104","402105","402106","402107","402108","402109","402110","402111","402112","402113","402114","402115","402116","402117","402120","402122","402125","402126","402201","402202","402203","402204","402207","402208","402209","402301","402302","402303","402304","402305","402306","402307","402308","402309","402401","402402","402403","402404","410101","410102","410201","410202","410203","410204","410205","410206","410207","410208","410209","410210","410216","410218","410220","410221","410222","415213"],
+  "Palghar": ["401102","401103","401105","401201","401202","401203","401204","401205","401207","401208","401209","401301","401302","401303","401304","401305","401401","401402","401403","401404","401405","401501","401502","401503","401504","401506","401601","401602","401603","401604","401605","401606","401607","401608","401701","401702","401703","410501","421303","421312"]
+};
+const DISTRICT_CLUSTER = {
+  "Mumbai City": "SOBO",
+  "Mumbai Suburban": "Mumbai Western Line",
+  "Thane": "Mumbai Central Line",
+  "Raigad": "Mumbai Harbour line"
+  /* Palghar intentionally has no rule — not specified. Vasai/Virar/Nalasopara/Boisar/Dahanu
+     etc. stay Unmapped until a cluster is confirmed for that district. */
+};
+const PINCODE_DISTRICT = {};
+Object.entries(DISTRICT_PINCODES).forEach(([dist,pins])=>{ pins.forEach(p=>{ if(!PINCODE_DISTRICT[p]) PINCODE_DISTRICT[p]=dist; }); });
+function districtFallbackCluster(pincode){
+  /* Navi Mumbai's Harbour-line belt (Vashi/Sanpada/Turbhe/Juinagar/Nerul/Seawoods/CBD
+     Belapur/Ghansoli/Airoli/Rabale/Kopar Khairane — all "4007xx" pincodes) sits inside
+     Thane district administratively, but every one of those stations is actually served
+     by the Harbour line, not the Central line — confirmed against the real Cluster
+     Mapping tab, which already tags 400701/400706/400614/400709 etc. as Harbour line.
+     A pure district lookup would wrongly bucket the whole belt as Central, so it's
+     special-cased ahead of the district table. */
+  if(/^4007\d\d$/.test(pincode)) return { cluster: "Mumbai Harbour line", district: "Thane (Navi Mumbai Harbour belt)" };
+  const dist = PINCODE_DISTRICT[pincode];
+  if(!dist) return null;
+  const cluster = DISTRICT_CLUSTER[dist];
+  return cluster ? { cluster, district: dist } : null;
+}
 
-- [Features](#features)
-- [Project structure](#project-structure)
-- [Running it locally](#running-it-locally)
-- [Publishing to GitHub Pages](#publishing-to-github-pages)
-- [⚠️ Live-sync limitation](#️-live-sync-limitation)
-- [Reference data baked into the file](#reference-data-baked-into-the-file)
+/* Regex fallback: some "Google Map Location" cells contain a full (non-shortened)
+   Google Maps directions-share URL with the destination address spelled out,
+   e.g. "...Maharashtra 400615..." — extract the trailing 6-digit PIN for free,
+   with zero network calls, when no dedicated Pincode column value is present. */
+const GMAP_PINCODE_RE = /Maharashtra\W{0,6}([1-9]\d{5})/;
 
-## Features
+/* Manual backfill: for rows with only raw lat/long (no address text, no Pincode
+   column), each coordinate was reverse-geocoded one-by-one against OpenStreetMap's
+   Nominatim API (real postcode + district per coordinate — the same source the
+   live in-browser geocoder below uses), then run through the precise Cluster
+   Mapping table first and the district-fallback rule second, exactly like a normal
+   pincode would be. Keyed by lower-cased Project Name. NOTE: this is a manual
+   backfill for the rows that existed at the time it was compiled — it will NOT
+   auto-resolve brand-new rows added later. The live geocoder further down handles
+   those automatically the moment the dashboard is opened; adding a "Pincode"
+   column to the sheet remains the most durable long-term fix. */
+const PROJECT_LOCALITY_OVERRIDE = {
+  "om shivam arjun chs": "Mumbai Harbour line",
+  "bhoomi sagar chs": "Mumbai Harbour line",
+  "space heights chs": "Mumbai Harbour line",
+  "galaxy carina chs": "Mumbai Harbour line",
+  "mangalmurti chs": "Mumbai Harbour line",
+  "swaraj imperial": "Mumbai Harbour line",
+  "panchanand heights": "Mumbai Harbour line",
+  "shree krishna chs": "Mumbai Harbour line",
+  "bhakti ornate co. op. housing soc. ltd.": "Mumbai Harbour line",
+  "ritu world": "Mumbai Central Line",
+  "mitali heights": "Mumbai Central Line",
+  "rosewood yogidham e 2": "Mumbai Central Line",
+  "jainam chs": "Mumbai Central Line",
+  /* --- extended Nominatim sweep --- */
+  "hatkesh heights": "Mumbai Western Line",
+  "elite platina": "Mumbai Central Line",
+  "siddhachal apartment": "Mumbai Central Line",
+  "indiabulls marigold": "Mumbai Harbour line",
+  "lodha casa tiara": "Mumbai Central Line",
+  "yavhi altamount": "Mumbai Central Line",
+  "bhoomi heights": "Mumbai Harbour line",
+  "shah heights": "Mumbai Harbour line",
+  "krishna sarang galaxy chs": "Mumbai Harbour line",
+  "neelkanth alpine": "Mumbai Harbour line",
+  "shiv shakti chs": "Mumbai Harbour line",
+  "ornet height": "Mumbai Harbour line",
+  "simran majestic": "Mumbai Harbour line",
+  "progressive grande": "Mumbai Harbour line",
+  "silicon tower": "Mumbai Harbour line",
+  "empire residency": "Mumbai Harbour line",
+  "raheja classique 5": "Mumbai Western Line",
+  "anchit tower chs": "Mumbai Harbour line",
+  "hari complex": "Mumbai Harbour line",
+  "ng canary chs": "Mumbai Western Line",
+  "om siddhi tower": "Mumbai Harbour line",
+  "silver crest chs": "Mumbai Harbour line",
+  "charm height b1": "Mumbai Central Line",
+  "charm height b4": "Mumbai Central Line",
+  "sunanda circle chs": "Mumbai Central Line",
+  "snehdeep chs": "Mumbai Harbour line",
+  "avenue d phase 1": "Mumbai Western Line",
+  "mitir chs b1": "Mumbai Central Line",
+  "vrindavan garden c&d": "Mumbai Central Line",
+  "regency garden": "Mumbai Central Line",
+  "dosti elmore": "Mumbai Central Line",
+  "dosti elmore c wing": "Mumbai Central Line",
+  "oxford - mohan suburbia": "Mumbai Central Line",
+  "atlas tower": "Mumbai Central Line",
+  "kalpataru garden phase 1": "Mumbai Western Line",
+  "rotex manufacturer": "Mumbai Harbour line",
+  "omkar alta monte tower c": "Mumbai Western Line",
+  "al haadi phase 1 chsl": "Mumbai Western Line",
+  "sapphire chs": "Mumbai Harbour line",
+  "premier residency i wing": "Mumbai Central Line",
+  "lodha sterling": "Mumbai Central Line",
+  "dheeraj kirti chs": "Mumbai Western Line",
+  "mercury chs": "Mumbai Western Line",
+  "sienna savanna chs": "Mumbai Central Line",
+  "soka chs": "Mumbai Central Line",
+  "rajhans kshitij aspen chs": "Mumbai Western Line",
+  "sheth classic shree govardhan chs": "Mumbai Western Line",
+  "neelsidhhi atlantis": "Mumbai Harbour line",
+  "gemini hiranandani": "Mumbai Central Line",
+  "shantanu heights co-op hsg ltd": "Mumbai Harbour line",
+  "express zone": "Mumbai Western Line",
+  "nilgiri tower chs ltd": "Mumbai Harbour line",
+  "sai enclave": "Mumbai Harbour line",
+  "hyde park": "Mumbai Harbour line",
+  "kanakia zen world d wing": "Mumbai Western Line",
+  "anmol enclave": "Mumbai Western Line",
+  "silver oak residency": "Mumbai Central Line",
+  "om neelkanth dhara chsl": "Mumbai Western Line",
+  "apurva, purva chs": "Mumbai Western Line",
+  "shree ambika complex": "Mumbai Harbour line",
+  "khushi residency": "Mumbai Western Line",
+  "miraroad sahyadri chs": "Mumbai Western Line",
+};
+const MUMBAI_CLUSTERS = ["Mumbai Central Line","Mumbai Harbour line","Mumbai Western Line","SOBO"];
+const CENTRAL_CLUSTER = "Mumbai Central Line";
+const CLUSTER_COLORS = {
+  "Mumbai Central Line":"#2bb6e8","Mumbai Harbour line":"#1fae5b","Mumbai Western Line":"#283a90","SOBO":"#c0392b",
+  "Pune North East":"#9b59b6","Pune South Central":"#e6432f","Pune West":"#f5a623","Pune North":"#16a3a3",
+  "Unmapped":"#9aa4bd"
+};
 
-- Central Cluster spotlight tab (primary view), Mumbai overview, and per-cluster explorer
-- Onboarding month, BDM leaderboard (capacity + case count), pincode leaderboard
-- Highest-floor and highest-capacity society views with cluster/BDM filters
-- Technical breakdown tabs: Penetrative/Non-Penetrative/Shed, Discom, TopCon vs Mono PERC, DCR vs Non-DCR, meter merging, Opex/Capex/EMI, String vs SolarEdge, Good Zero
-- Presence map with click-to-detail popups
-- Full project explorer (searchable, filterable, opens the raw HOTO record)
-- Blinking leader/laggard indicators at cluster, BDM, and pincode level
+const BDM_ALIAS_RULES = [
+  [/zoheb/i, "Zoheb Khan"],
+  [/riddhi/i, "Riddhi Jijhuvadia"],
+  [/ritika/i, "Ritika Lohar"],
+  [/^abu\s*-?\s*salim$/i, "Abu Salim"],
+];
+function normalizeBDM(name, email){
+  if(!name || /^same as user email$/i.test(name.trim())){
+    if(email){
+      const local = email.split("@")[0].replace(/[._]+/g," ").trim();
+      return local.split(" ").map(w=>w? w[0].toUpperCase()+w.slice(1):w).join(" ") || "Unknown";
+    }
+    return "Unknown";
+  }
+  let n = name.trim().replace(/\s+/g," ");
+  for(const [re,canon] of BDM_ALIAS_RULES){ if(re.test(n)) return canon; }
+  return n.split(" ").map(w=>w? w[0].toUpperCase()+w.slice(1).toLowerCase():w).join(" ");
+}
+function normalizeDiscom(v){
+  if(!v) return "Unspecified";
+  const s = v.trim().toUpperCase();
+  if(s==="MSEDCL" || s==="MSEDL" || s==="MSCDCL" || s==="MSCDL" || s==="MSEB") return "MSEDCL";
+  if(s.includes("ADANI")) return "Adani";
+  if(s.includes("TATA")) return "Tata Power";
+  if(s.includes("BEST")) return "BEST";
+  if(s.includes("BESCOM")) return "BESCOM";
+  if(s.includes("DHBVN")) return "DHBVN";
+  if(s.includes("TORRENT") || s.includes("TORENT")) return "Torrent Power";
+  if(s.includes("TUCO")) return "Tuco";
+  if(s==="NA" || s==="N/A" || s==="-") return "Unspecified";
+  return v.trim();
+}
+function classifyModuleTech(v){
+  if(!v) return "Unspecified";
+  const s=v.toLowerCase();
+  if(s.includes("topcon") || s.includes("top-con") || s.includes("top con")) return "TopCon";
+  if(s.includes("mono perc") || s.includes("monoperc") || s.includes("mono facial")) return "Mono PERC";
+  return "Other";
+}
+function classifyDCR(v){
+  if(!v) return "Unspecified";
+  const s=v.toLowerCase();
+  if(s.includes("non")) return "Non-DCR";
+  if(s.includes("dcr")) return "DCR";
+  return "Unspecified";
+}
+function classifyInverter(v){
+  if(!v) return "Unspecified";
+  const s=v.toLowerCase();
+  if(s.includes("solaredge") || s.includes("solar edge") || s.includes("optimiz")) return "SolarEdge";
+  if(s.includes("micro") || s.includes("enphase")) return "Micro Inverter";
+  if(s.includes("string")) return "String";
+  return "Other";
+}
+function classifyMMS(v){
+  if(!v) return "Unspecified";
+  const s=v.toLowerCase();
+  if(s.includes("metallic roof shed") || s.includes("shed")) return "Shed";
+  if(s.includes("non penetrative") || s.includes("non-penetrative")) return "Non-Penetrative";
+  if(s.includes("penetrative")) return "Penetrative";
+  return "Unspecified";
+}
+function classifyMeterMerge(v){
+  if(!v) return "Unspecified";
+  const s=v.trim();
+  if(/not applicable/i.test(s)) return "Not Applicable";
+  if(/client/i.test(s)) return "Client";
+  if(/sse/i.test(s)) return "SSE";
+  return s || "Unspecified";
+}
+function classifyGoodZero(v){
+  if(!v) return "Unspecified";
+  const s=v.trim().toLowerCase();
+  if(s==="yes") return "Good Zero";
+  if(s==="no") return "Without Good Zero";
+  return "Unspecified";
+}
+function classifyPayment(v){
+  if(!v) return "Unspecified";
+  const s=v.toLowerCase();
+  if(s.includes("emi")) return "EMI";
+  if(s.includes("capex") || s.includes("opex") || s.includes("direct")) return "Direct (Capex/Opex)";
+  return v;
+}
 
-## Project structure
+/* ============================= CSV PARSER ============================= */
+function b64ToUtf8(b64){
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+  return new TextDecoder("utf-8").decode(bytes);
+}
+function parseCSV(text){
+  const rows=[]; let row=[]; let field=""; let inQuotes=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(inQuotes){
+      if(c === '"'){
+        if(text[i+1] === '"'){ field+='"'; i++; } else { inQuotes=false; }
+      } else field+=c;
+    } else {
+      if(c === '"') inQuotes=true;
+      else if(c === ','){ row.push(field); field=""; }
+      else if(c === '\n'){ row.push(field); rows.push(row); row=[]; field=""; }
+      else if(c === '\r'){ /* skip */ }
+      else field+=c;
+    }
+  }
+  if(field.length || row.length){ row.push(field); rows.push(row); }
+  return rows;
+}
 
-```
-.
-├── index.html                       # the entire dashboard — all CSS/JS inlined, no build step
-├── README.md
-├── LICENSE.md                       # internal-use notice (see below — not open-source)
-├── .gitignore
-└── .github/workflows/deploy-pages.yml  # auto-deploys to GitHub Pages on every push to main
-```
+/* ============================= LOAD & DERIVE ============================= */
+let RECORDS = [];
+let LAST_SYNC = null;
 
-> Note: this repo's export used the filename `dashboard.html`. Rename it to `index.html` before committing so GitHub Pages serves it at the site root automatically.
+async function fetchViaPublishedCsv(url, label){
+  if(!url) throw new Error(`${label} isn't wired up for standalone hosting yet — add its "Publish to web" CSV link near the top of the script.`);
+  const res = await fetch(url, { cache:"no-store" });
+  if(!res.ok) throw new Error(`${label} CSV fetch failed (HTTP ${res.status}) — check the Publish to web link is still valid.`);
+  return parseCSV(await res.text());
+}
+async function fetchRows(){
+  if(IN_COWORK){
+    const res = await window.cowork.callMcpTool(DRIVE_TOOL, { fileId: SHEET_FILE_ID, exportMimeType: "text/csv" });
+    const payload = res.structuredContent ?? (res.content && res.content[0] && JSON.parse(res.content[0].text)) ?? res;
+    const b64 = payload.content;
+    const text = b64ToUtf8(b64);
+    return parseCSV(text);
+  }
+  return fetchViaPublishedCsv(PUBLISHED_CSV_URL, "Installation sheet");
+}
 
-## Running it locally
+function num(v){ if(v===undefined||v===null||v==="") return null; const n=parseFloat(String(v).replace(/[^0-9.\-]/g,"")); return isNaN(n)?null:n; }
 
-No install, no build step — it's a single HTML file:
+function buildRecords(rows){
+  let headerIdx = rows.findIndex(r => r.includes("Timestamp"));
+  if(headerIdx === -1) headerIdx = 2;
+  const header = rows[headerIdx];
+  const col = {}; header.forEach((h,i)=>{ if(h && h.trim() && col[h.trim()]===undefined) col[h.trim()] = i; });
+  function findCol(substr){
+    const key = header.findIndex(h => h && h.toLowerCase().includes(substr.toLowerCase()));
+    return key === -1 ? null : key;
+  }
+  const reqOccurrences = header.reduce((acc,h,i)=>{ if(h && h.trim()==="Project Requirement") acc.push(i); return acc; },[]);
+  const idxDCR = reqOccurrences[0] ?? null;
+  const idxInverterReq = reqOccurrences[1] ?? null;
+  const idxPincode = findCol("pincode");
+  const data = rows.slice(headerIdx+1).filter(r => r.join("").trim() !== "");
 
-```bash
-git clone <your-repo-url>
-cd <your-repo>
-open index.html   # macOS
-# or just double-click it in File Explorer / Finder
-```
+  let lastMonth = "";
+  const out = [];
+  data.forEach((r,i)=>{
+    const get = (name) => col[name.trim()]!==undefined ? (r[col[name.trim()]]||"").trim() : "";
+    let month = (r[0]||"").trim();
+    if(month) lastMonth = month; else month = lastMonth;
 
-## Publishing to GitHub Pages
+    const projectName = get("Project Name");
+    if(!projectName) return;
 
-1. Create a **private** repository (see the license note below on why).
-2. Add `index.html`, `README.md`, `LICENSE.md`, `.gitignore`, and the `.github/workflows/` folder from this export.
-3. Commit and push to `main`.
-4. Go to repo **Settings → Pages → Build and deployment → Source: GitHub Actions**. The included workflow (`.github/workflows/deploy-pages.yml`) will pick it up automatically.
-5. From then on, every push to `main` redeploys the live site within about a minute — no manual steps. You can also trigger a redeploy manually from the **Actions** tab if needed.
+    const timestamp = get("Timestamp");
+    const city = get("City");
+    const gmap = get("Google Map Location");
+    let lat=null, lng=null;
+    /* Was previously anchored to "lat,lng" being the ENTIRE cell value — missed coordinates
+       sitting inside a longer string (extra whitespace, a label, a full URL's query params).
+       Now searches anywhere in the cell and sanity-checks the result falls inside Maharashtra's
+       rough bounding box, so it doesn't accidentally grab an unrelated decimal pair. */
+    const mAll = gmap.match(/(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{2,3}\.\d{3,})/g) || [];
+    for(const cand of mAll){
+      const [a,b] = cand.split(/\s*,\s*/).map(parseFloat);
+      if(a>=6 && a<=38 && b>=68 && b<=98){ lat=a; lng=b; break; } // India bounding box
+    }
 
-Your dashboard will be reachable at `https://<username>.github.io/<repo>/`.
+    let pincode = idxPincode!==null ? (r[idxPincode]||"").trim().replace(/\D/g,"") : "";
+    let clusterSource = pincode ? "pincode-column" : "";
+    if(!pincode && gmap){
+      const gm = gmap.match(GMAP_PINCODE_RE);
+      if(gm){ pincode = gm[1]; clusterSource = "maps-url"; }
+    }
+    let clusterInfo = pincode ? PINCODE_TO_CLUSTER[pincode] : null;
+    let cluster = clusterInfo ? clusterInfo.cluster : (city==="Mumbai" ? "Unmapped" : (city ? "Other City" : "Unmapped"));
+    let clusterManager = clusterInfo ? clusterInfo.manager : "";
+    if(!clusterInfo && pincode){
+      const fb = districtFallbackCluster(pincode);
+      if(fb){ cluster = fb.cluster; clusterSource = clusterSource ? clusterSource+"+district-fallback" : "district-fallback"; }
+    }
+    if(cluster==="Unmapped" && city==="Mumbai"){
+      const overrideCluster = PROJECT_LOCALITY_OVERRIDE[projectName.trim().toLowerCase()];
+      if(overrideCluster){ cluster = overrideCluster; clusterSource = "geo-lookup"; }
+    }
 
-## ⚠️ Live-sync limitation — 2 links needed
+    out.push({
+      id:i, month, timestamp, projectName,
+      projectType: get("Project Type"),
+      bdm: normalizeBDM(get("Sales Person Name"), get("Email Address")),
+      closureStage: get("Project Closure Stage"),
+      poDate: get("PO signed Date"),
+      poAttachment: get("Purchase Order (PO) Attachment"),
+      leadId: get("Lead ID"),
+      gmap, lat, lng, city,
+      floorsAbove: num(get("Total Floors of Building above ground level (including parking floors, sport/podium floor)")),
+      floorsBelow: num(get("Total floors below ground level (basement + Parking floors)")),
+      shedRequired: get("Is shed strengthening required?"),
+      dcCapacity: num(get("Total DC Capacity (kWp) (exact capacity to two decimal places)")),
+      acCapacity: num(get("Total AC Capacity (kW)  (exact capacity to two decimal places)")),
+      discom: normalizeDiscom(get("DISCOM Name")),
+      goodZero: classifyGoodZero(get("Does the project falls under good zero agreement?")),
+      moduleTech: classifyModuleTech(get("Offered Module Technology")),
+      dcrStatus: classifyDCR(idxDCR!==null ? (r[idxDCR]||"").trim() : ""),
+      inverterType: classifyInverter(idxInverterReq!==null ? (r[idxInverterReq]||"").trim() : ""),
+      mmsMethod: get("MMS Installation Method"),
+      mmsCategory: classifyMMS(get("MMS Installation Method")),
+      meterMerge: classifyMeterMerge(get("Define the Scope [Meter Merging]")),
+      paymentType: classifyPayment(get("Payment Type")),
+      height: get("Height of structure proposed for module installation"),
+      siteAddress: get("Site Address"),
+      pincode, cluster, clusterManager, clusterSource,
+    });
+  });
+  return out;
+}
 
-This file runs as a **Cowork artifact** today. Its data-fetch functions (`fetchRows()` and `fetchMeetingRows()`, near the top of the `<script>` block) call `window.cowork.callMcpTool(...)`, which only exists inside the Cowork runtime.
+/* Merge abbreviated BDM entries (e.g. "Abhinav C" from an email-derived fallback) into
+   the matching full name found elsewhere in the sheet (e.g. "Abhinav Chauhan"). */
+function consolidateBDMNames(records){
+  const names = [...new Set(records.map(r=>r.bdm))];
+  const fullNames = names.filter(n => { const parts=n.split(" "); return parts.length>1 && parts[1].length>1; });
+  const remap = {};
+  names.forEach(n=>{
+    const parts = n.split(" ");
+    if(parts.length===2 && parts[1].length===1){
+      const match = fullNames.find(f=> f.split(" ")[0]===parts[0] && f.split(" ")[1][0]===parts[1]);
+      if(match) remap[n]=match;
+    }
+  });
+  records.forEach(r=>{ if(remap[r.bdm]) r.bdm = remap[r.bdm]; });
+}
 
-The code already detects that and falls back to plain `fetch()` of a **Publish-to-web CSV** link when `window.cowork` is missing (i.e. on GitHub Pages) — fully live, no backend, no rebuild needed when the sheet changes. It just needs the two links:
+/* ============================= MEETING TRACKER: FETCH + PARSE ============================= */
+async function fetchMeetingRows(){
+  if(IN_COWORK){
+    const res = await window.cowork.callMcpTool(DRIVE_TOOL, { fileId: MEETING_SHEET_FILE_ID, exportMimeType: "text/csv" });
+    const payload = res.structuredContent ?? (res.content && res.content[0] && JSON.parse(res.content[0].text)) ?? res;
+    const text = b64ToUtf8(payload.content);
+    return parseCSV(text);
+  }
+  return fetchViaPublishedCsv(MEETING_PUBLISHED_CSV_URL, "Meeting Tracker sheet");
+}
+async function fetchThaneRows(){
+  if(IN_COWORK){
+    const res = await window.cowork.callMcpTool(DRIVE_TOOL, { fileId: THANE_SHEET_FILE_ID, exportMimeType: "text/csv" });
+    const payload = res.structuredContent ?? (res.content && res.content[0] && JSON.parse(res.content[0].text)) ?? res;
+    const text = b64ToUtf8(payload.content);
+    return parseCSV(text);
+  }
+  return fetchViaPublishedCsv(THANE_PUBLISHED_CSV_URL, "Thane Leads sheet");
+}
+const MONTH_ABBR = {jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+function parseMonthLabel(label){
+  if(!label) return null;
+  const m = label.trim().match(/^([A-Za-z]{3})[a-z]*-?\s*(\d{2,4})$/);
+  if(!m) return null;
+  const mi = MONTH_ABBR[m[1].toLowerCase()];
+  if(mi===undefined) return null;
+  const year = m[2].length===4 ? parseInt(m[2],10) : 2000+parseInt(m[2],10);
+  const quarterNum = Math.floor(mi/3)+1;
+  return { year, monthIdx:mi, monthLabel:label.trim(), quarterLabel:`Q${quarterNum} ${year}`, quarterNum, sortKey:year*12+mi };
+}
+function parseMeetingDate(dateText, monthLabel){
+  const mp = parseMonthLabel(monthLabel);
+  if(!mp) return null;
+  const dm = (dateText||"").match(/(\d{1,2})/);
+  if(!dm) return null;
+  const day = parseInt(dm[1],10);
+  if(day<1||day>31) return null;
+  return new Date(mp.year, mp.monthIdx, day);
+}
+/* Light normalization for the free-text "Location" (area) field — the sheet has no fixed
+   area dropdown, so the same place shows up spelled a few different ways. This only
+   collapses whitespace/case and merges the handful of variants actually seen in the data;
+   it deliberately does NOT try to guess-correct anything else, so nothing gets silently
+   mis-merged. */
+const AREA_ALIASES = {
+  "miraroad":"Mira Road", "mira road":"Mira Road", "mira roadd":"Mira Road",
+  "boriwali":"Borivali", "borivali":"Borivali",
+  "dombiwali":"Dombivali", "dombivali":"Dombivali", "dombivli":"Dombivali",
+  "kalva":"Kalwa", "kalwa":"Kalwa",
+  "mumbai centerl":"Mumbai Central", "mumbai central":"Mumbai Central",
+};
+function normalizeArea(loc){
+  if(!loc) return "";
+  let s = loc.trim().replace(/\s+/g," ").replace(/[-–]+$/,"").trim();
+  if(!s || /^-+$/.test(s)) return "";
+  const key = s.toLowerCase();
+  if(AREA_ALIASES[key]) return AREA_ALIASES[key];
+  return s.split(" ").map(w=>w?w[0].toUpperCase()+w.slice(1).toLowerCase():w).join(" ");
+}
+/* Diagnostics — surfaced via mtStatusBanner() — so "meeting data isn't showing" is
+   answerable from the dashboard itself (fetch failed? header not found? every row got
+   filtered out and why?) instead of being a silent black box. */
+let MT_STATUS = { fetchError:null, rawRows:0, headerFound:false, headerIndex:-1, missingCols:[], parsed:0, droppedNoBDM:0, droppedNoSociety:0, droppedNoType:0 };
+function normHeaderCell(s){ return (s||"").replace(/ /g," ").trim().replace(/\s+/g," ").toLowerCase(); }
+function findHeaderRowMeetings(rows){
+  return rows.findIndex(r => r.some(c=>normHeaderCell(c)==="bd name") && r.some(c=>normHeaderCell(c)==="society name"));
+}
+function buildMeetingRecords(rows){
+  MT_STATUS = { fetchError:null, rawRows: rows.length, headerFound:false, headerIndex:-1, missingCols:[], parsed:0, droppedNoBDM:0, droppedNoSociety:0, droppedNoType:0 };
+  const headerIdx = findHeaderRowMeetings(rows);
+  if(headerIdx === -1) return [];
+  MT_STATUS.headerFound = true;
+  MT_STATUS.headerIndex = headerIdx;
+  const header = rows[headerIdx];
+  /* exact (whitespace/case-normalized) match first, honoring the Nth occurrence for the
+     sheet's two duplicate "Month" columns; falls back to a "starts with" match so small
+     renames (e.g. an extra space, or "BD Name(s)") don't silently break everything. */
+  const idxOf = (name, occurrence=0) => {
+    const norm = normHeaderCell(name);
+    let count=0;
+    for(let i=0;i<header.length;i++){ if(normHeaderCell(header[i])===norm){ if(count===occurrence) return i; count++; } }
+    for(let i=0;i<header.length;i++){ if(normHeaderCell(header[i]).startsWith(norm)){ return i; } }
+    return -1;
+  };
+  const idxDate = idxOf("Date");
+  let idxMonth = idxOf("Month", 1); if(idxMonth===-1) idxMonth = idxOf("Month", 0);
+  const idxWeek = idxOf("Week");
+  const idxDay = idxOf("Days");
+  const idxBDM = idxOf("BD Name");
+  const idxSociety = idxOf("Society Name");
+  const idxCapacity = idxOf("Capacity");
+  const idxLocation = idxOf("Location");
+  const idxMeetingType = idxOf("Meeting Type");
+  const idxFollowupNum = idxOf("Number of Followup");
+  const idxRemark = idxOf("Remark");
+  const idxCapType = idxOf("Capacity Type");
+  [["Date",idxDate],["BD Name",idxBDM],["Society Name",idxSociety],["Meeting Type",idxMeetingType]].forEach(([label,idx])=>{ if(idx===-1) MT_STATUS.missingCols.push(label); });
 
-1. Open each sheet → **File → Share → Publish to web** → pick the right tab → format **CSV** → Publish → copy the link.
-2. Paste them into the two constants near the top of the `<script>` block:
-   ```js
-   const PUBLISHED_CSV_URL = "";           // ← Installation (OPS Master) sheet's published CSV link
-   const MEETING_PUBLISHED_CSV_URL = "";   // ← Meeting Tracker sheet's published CSV link
-   ```
-3. Commit and push — the live site picks it up on the next deploy.
+  const data = rows.slice(headerIdx+1).filter(r=>r.join("").trim()!=="");
+  const out = [];
+  data.forEach((r,i)=>{
+    const get = (idx) => idx>=0 ? (r[idx]||"").trim() : "";
+    const bdmRaw = get(idxBDM);
+    if(!bdmRaw){ MT_STATUS.droppedNoBDM++; return; }
+    const society = get(idxSociety);
+    if(!society || /^-+$/.test(society) || /^(leave|office)$/i.test(society)){ MT_STATUS.droppedNoSociety++; return; } // non-meeting calendar entries
+    let monthLabel = get(idxMonth);
+    if(monthLabel.includes("|")) monthLabel = monthLabel.split("|")[0].trim();
+    const dateText = get(idxDate);
+    const date = parseMeetingDate(dateText, monthLabel);
+    const meetingTypeRaw = get(idxMeetingType);
+    const meetingType = /resched/i.test(meetingTypeRaw) ? "Rescheduled" : (/fresh/i.test(meetingTypeRaw) ? "Fresh" : (/follow/i.test(meetingTypeRaw) ? "Followup" : ""));
+    if(!meetingType){ MT_STATUS.droppedNoType++; return; } // blank Meeting Type = non-meeting row
+    const mp = parseMonthLabel(monthLabel);
+    out.push({
+      id:i, dateText, date, month: monthLabel, week: get(idxWeek), weekKey: monthLabel+" · "+get(idxWeek),
+      weekday: get(idxDay), quarter: mp? mp.quarterLabel : "Unspecified", year: mp? mp.year : null,
+      monthSortKey: mp? mp.sortKey : 0, weekSortKey: mp? mp.sortKey*10 + (parseInt((get(idxWeek).match(/\d+/)||[0])[0],10)||0) : 0,
+      quarterSortKey: mp? mp.year*4+mp.quarterNum : 0,
+      bdm: normalizeBDM(bdmRaw, ""),
+      society, capacity: num(get(idxCapacity)), location: normalizeArea(get(idxLocation)),
+      meetingType, isCountable: meetingType!=="Rescheduled",
+      followupNum: num(get(idxFollowupNum)), remark: get(idxRemark), capacityType: get(idxCapType),
+    });
+  });
+  MT_STATUS.parsed = out.length;
+  return out;
+}
+function mtStatusBanner(){
+  if(MT_STATUS.fetchError) return `<div class="banner">⚠️ Meeting Tracker sheet failed to load: ${esc(MT_STATUS.fetchError)}. Try "Sync now" — if it keeps failing, check the sheet is shared with the Google account your Drive connector is signed in as.</div>`;
+  if(MRECORDS.length>0) return "";
+  if(!MT_STATUS.headerFound) return `<div class="banner">⚠️ Fetched ${MT_STATUS.rawRows} raw row(s) from the meeting sheet, but no row contains both "BD Name" and "Society Name" — so nothing could be parsed. This usually means the sheet's default/first tab isn't the meeting log tab (Google's CSV export always pulls the first tab, not necessarily the one open in your browser) — try moving the meeting-log tab to be the first (leftmost) tab in the spreadsheet, or tell me its exact tab name and I'll adjust. If those two column names were renamed, tell me the new ones instead.</div>`;
+  return `<div class="banner">⚠️ Found the header row (row ${MT_STATUS.headerIndex+1})${MT_STATUS.missingCols.length? `, but couldn't locate: ${MT_STATUS.missingCols.map(esc).join(", ")}`:""} — yet 0 of ${MT_STATUS.rawRows} data rows turned into a meeting. Dropped: ${MT_STATUS.droppedNoBDM} with no BD Name, ${MT_STATUS.droppedNoSociety} with no Society Name (or Office/Leave rows), ${MT_STATUS.droppedNoType} with no recognizable Meeting Type (only "Fresh", "Followup" or "Rescheduled" are understood).</div>`;
+}
 
-Note: a "published to web" CSV link is viewable by anyone who has it (they still can't edit the sheet) — that's why the repo should stay **private** (see the license note below). Until both links are filled in, the standalone build shows a clear "not configured" banner instead of hanging on a loading screen.
+/* ============================= THANE LEADS: DATA PIPELINE ============================= */
+/* Source tab: "BDM-Pincode Detail" (reordered to be the sheet's first/leftmost tab so Drive's
+   single-tab CSV export actually grabs it). Columns: BDM, Pincode, Region, Total Leads,
+   Scheduled, Done, Conversion %, Total Capacity (kWp). "Not Done Yet" is derived client-side
+   as Scheduled − Done (verified by hand against the sheet's own Region Summary tab). */
+let TH_STATUS = { fetchError:null, rawRows:0, headerFound:false, headerIndex:-1, missingCols:[], parsed:0 };
+function findHeaderRowThane(rows){
+  return rows.findIndex(r => r.some(c=>normHeaderCell(c)==="bdm") && r.some(c=>normHeaderCell(c)==="pincode") && r.some(c=>normHeaderCell(c).startsWith("total leads")));
+}
+function buildThaneRecords(rows){
+  TH_STATUS = { fetchError:null, rawRows: rows.length, headerFound:false, headerIndex:-1, missingCols:[], parsed:0 };
+  const headerIdx = findHeaderRowThane(rows);
+  if(headerIdx===-1) return [];
+  TH_STATUS.headerFound = true; TH_STATUS.headerIndex = headerIdx;
+  const header = rows[headerIdx];
+  const idxOf = (name) => {
+    const norm = normHeaderCell(name);
+    for(let i=0;i<header.length;i++){ if(normHeaderCell(header[i])===norm) return i; }
+    for(let i=0;i<header.length;i++){ if(normHeaderCell(header[i]).startsWith(norm)) return i; }
+    return -1;
+  };
+  const idxBDM = idxOf("BDM");
+  const idxPincode = idxOf("Pincode");
+  const idxRegion = idxOf("Region");
+  const idxTotal = idxOf("Total Leads");
+  const idxSched = idxOf("Scheduled");
+  const idxDone = idxOf("Done");
+  const idxConv = idxOf("Conversion");
+  const idxCap = idxOf("Total Capacity");
+  [["BDM",idxBDM],["Pincode",idxPincode],["Total Leads",idxTotal]].forEach(([l,i])=>{ if(i===-1) TH_STATUS.missingCols.push(l); });
+  const data = rows.slice(headerIdx+1).filter(r=>r.join("").trim()!=="");
+  const out = [];
+  data.forEach((r,i)=>{
+    const get = idx => idx>=0 ? (r[idx]||"").trim() : "";
+    const bdmRaw = get(idxBDM);
+    const pincode = get(idxPincode).replace(/\D/g,"");
+    if(!bdmRaw || !pincode) return;
+    const region = get(idxRegion) || "Unspecified";
+    const totalLeads = num(get(idxTotal)) || 0;
+    const scheduled = num(get(idxSched)) || 0;
+    const done = num(get(idxDone)) || 0;
+    const notDone = Math.max(scheduled-done,0);
+    const conversion = num(get(idxConv));
+    const capacity = num(get(idxCap)) || 0;
+    out.push({ id:i, bdm: normalizeBDM(bdmRaw,""), pincode, region, totalLeads, scheduled, done, notDone, conversion, capacity });
+  });
+  TH_STATUS.parsed = out.length;
+  return out;
+}
+function thStatusBanner(){
+  if(TH_STATUS.fetchError) return `<div class="banner">⚠️ Thane Leads sheet failed to load: ${esc(TH_STATUS.fetchError)}. Try "Sync now" — if it keeps failing, check the sheet is shared with the Google account your Drive connector is signed in as.</div>`;
+  if(THRECORDS.length>0) return "";
+  if(!TH_STATUS.headerFound) return `<div class="banner">⚠️ Fetched ${TH_STATUS.rawRows} raw row(s) from the Thane Leads sheet, but no row contains "BDM", "Pincode" and "Total Leads" together — so nothing could be parsed. This usually means the "BDM-Pincode Detail" tab isn't the sheet's first/leftmost tab (Google's CSV export always pulls tab #1) — tell me if it's been renamed or reordered and I'll adjust.</div>`;
+  return `<div class="banner">⚠️ Found the header row (row ${TH_STATUS.headerIndex+1})${TH_STATUS.missingCols.length? `, but couldn't locate: ${TH_STATUS.missingCols.map(esc).join(", ")}`:""} — yet 0 of ${TH_STATUS.rawRows} data rows turned into a Thane Leads record (rows need both a BDM name and a Pincode).</div>`;
+}
 
-## Reference data baked into the file
+/* ============================= AGGREGATION HELPERS ============================= */
+function groupBy(arr, keyFn){
+  const m = new Map();
+  arr.forEach(x=>{ const k=keyFn(x); if(!m.has(k)) m.set(k,[]); m.get(k).push(x); });
+  return m;
+}
+function sum(arr, f){ return arr.reduce((a,x)=> a + (f(x)||0), 0); }
+function fmt(n, d=1){ if(n===null||n===undefined||isNaN(n)) return "–"; return Number(n).toLocaleString("en-IN",{maximumFractionDigits:d}); }
+function esc(s){ return (s??"").toString().replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
-- `CLUSTER_MAP` — pincode → cluster/manager mapping (Mumbai Central/Western/Harbour line + four Pune clusters).
-- `PROJECT_LOCALITY_OVERRIDE` — a one-time manual backfill resolving 13 specific CHS societies (whose raw lat/long reverse-geocoded to a named town) to a cluster. Does **not** cover new rows added later — see the in-app banner on Mumbai-scoped tabs.
-- `GMAP_PINCODE_RE` — pulls a pincode for free out of any "Google Map Location" cell that happens to contain a full (non-shortened) Maps directions URL with the address spelled out.
+const CHART_REGISTRY = {};
+function chartCanvas(id, wrapClass="chart-wrap"){ return `<div class="${wrapClass}"><canvas id="${id}"></canvas></div>`; }
+function drawChart(id, cfg){
+  const el = document.getElementById(id); if(!el) return;
+  if(CHART_REGISTRY[id]) CHART_REGISTRY[id].destroy();
+  CHART_REGISTRY[id] = new Chart(el.getContext("2d"), cfg);
+}
+const PALETTE = ["#2bb6e8","#1fae5b","#283a90","#f5a623","#9b59b6","#16a3a3","#e6432f","#8ea0c9","#8fe0f7","#0b1f3a"];
 
-The long-term fix for cluster tagging — for the ~201 still-unmapped existing rows, and every new HOTO submitted going forward — is adding a **Pincode** column to the sheet itself. The dashboard already picks that up automatically the moment it's present.# Master-Dashboard
+/* ============================= TAB RENDERERS ============================= */
+const TAB_TITLES = {
+  mt_overview:"Meeting Tracker — BDM Overview", mt_maxsociety:"Max Met Society", mt_area:"Area-wise Meetings",
+  mt_day:"Day-wise Meetings", mt_week:"Week-wise Meetings", mt_month:"Month-wise Meetings",
+  mt_quarter:"Quarterly Meetings", mt_year:"Yearly Meetings",
+  mt_cmpmonth:"This Month vs Last Month", mt_cmpquarter:"This Quarter vs Last Quarter", mt_cmpyear:"This Year vs Last Year",
+  mt_log:"Meeting Log",
+  th_overview:"Thane Leads — Lifetime Overview", th_region:"Region-wise Leads", th_bdm:"BDM Leaderboard (Thane)",
+  th_pincode:"Pincode Leaderboard", th_maxpincode:"Max Contributing Pincode", th_capacity:"Capacity Leaderboard",
+  th_detail:"BDM × Pincode Detail Log",
+  abusalim:"Abu Salim — My Overview",
+  central:"Central Cluster Spotlight (My Cluster)", mumbai:"Mumbai Overview", clusterx:"Cluster Explorer",
+  bdm:"BDM Leaderboard", pincode:"Pincode / Location Leaderboard", floors:"Highest Floor Societies",
+  capacity:"Highest Capacity Societies", mms:"Penetrative vs Non-Penetrative vs Shed", discom:"Discom Level Data",
+  moduletech:"TopCon vs Mono PERC", dcr:"DCR vs Non-DCR (NDCR)", metermerging:"Meter Merging Scope",
+  payment:"Opex / Capex / EMI (Business Model)", inverter:"String vs SolarEdge vs Micro", goodzero:"Good Zero vs Without",
+  map:"Society Presence Map", projects:"Project Details Explorer"
+};
+
+function mumbaiRows(){ return RECORDS.filter(r=>r.city==="Mumbai"); }
+function centralRows(){ return RECORDS.filter(r=>r.cluster===CENTRAL_CLUSTER); }
+
+function unmappedBanner(rows){
+  const total = rows.length;
+  const unmapped = rows.filter(r=>r.cluster==="Unmapped").length;
+  const geoResolved = rows.filter(r=>/geo-lookup|maps-url|district-fallback|nominatim/.test(r.clusterSource||"")).length;
+  if(total===0) return "";
+  if(unmapped===0) return `<div class="banner ok">✅ All ${total} Mumbai projects are cluster-tagged via Pincode.</div>`;
+  const geoNote = geoResolved>0 ? ` (${geoResolved} of the tagged rows were auto-resolved from coordinates/district/map-links rather than an explicit Pincode value.)` : "";
+  return `<div class="banner">⚠️ ${unmapped} of ${total} Mumbai projects have no <b>Pincode</b> value in the sheet yet, so they show as <b>Unmapped</b> and are excluded from cluster rankings.${geoNote} Add a "Pincode" column to the CHS HOTO sheet (any format, e.g. 400001) — cluster tagging will pick it up automatically on the next sync, for existing rows and every new HOTO submitted going forward.</div>${geoStatusBanner()}`;
+}
+
+function leaderboardRows(map, valueFn, countFn){
+  return [...map.entries()].map(([k,rows])=>({ key:k, value:valueFn(rows), count:countFn?countFn(rows):rows.length, rows }))
+    .sort((a,b)=>b.value-a.value);
+}
+function renderRankedTable(list, keyLabel, valueLabel, opts={}){
+  const rows = list.map((r,i)=>{
+    const isTop = i===0, isLast = i===list.length-1 && list.length>1;
+    const cls = isTop?"rank1":(isLast?"ranklast":"");
+    const badge = isTop? `<span class="badge green blink-green">TOP</span>` : (isLast? `<span class="badge red blink-red">LOWEST</span>` : "");
+    return `<tr class="${cls}"><td>${i+1}</td><td>${esc(r.key)} ${badge}</td><td>${fmt(r.value,opts.decimals??1)}</td><td>${r.count}</td></tr>`;
+  }).join("");
+  return `<table class="dt"><thead><tr><th>#</th><th>${keyLabel}</th><th>${valueLabel}</th><th>Projects</th></tr></thead><tbody>${rows||'<tr><td colspan=4 style="color:#9aa4bd;padding:16px;">No data yet</td></tr>'}</tbody></table>`;
+}
+
+function kpiCard(num_, lbl, sub=""){
+  return `<div class="card kpi"><div class="num">${num_}</div><div class="lbl">${lbl}</div>${sub?`<div class="sub">${sub}</div>`:""}</div>`;
+}
+
+/* ---- ABU SALIM PERSONAL SPOTLIGHT ---- */
+function abuSalimRows(){ return RECORDS.filter(r=>r.bdm==="Abu Salim"); }
+function renderAbuSalim(){
+  const rows = abuSalimRows();
+  const total = rows.length;
+  const cap = sum(rows, r=>r.dcCapacity);
+  const avgCap = total ? cap/total : 0;
+  const byCluster = groupBy(rows, r=>r.cluster);
+  const byPin = groupBy(rows.filter(r=>r.pincode), r=>r.pincode);
+  const byMonth = groupBy(rows, r=>r.month);
+  const months = [...byMonth.keys()];
+  const topFloor = rows.slice().sort((a,b)=>(b.floorsAbove||0)-(a.floorsAbove||0))[0];
+  const topCapSociety = rows.slice().sort((a,b)=>(b.dcCapacity||0)-(a.dcCapacity||0))[0];
+  const topPin = leaderboardRows(byPin, rs=>sum(rs,r=>r.dcCapacity))[0];
+  const clusterList = leaderboardRows(byCluster, rs=>sum(rs,r=>r.dcCapacity));
+
+  const societyRows = rows.slice().sort((a,b)=>(b.dcCapacity||0)-(a.dcCapacity||0)).map(r=>`
+    <tr style="cursor:pointer;" data-id="${r.id}" class="asRow">
+      <td>${esc(r.projectName)}</td>
+      <td>${esc(r.cluster)}</td>
+      <td>${esc(r.pincode||"–")}</td>
+      <td>${fmt(r.dcCapacity,2)}</td>
+      <td>${r.floorsAbove??"–"}</td>
+      <td>${esc(r.closureStage||"–")}</td>
+      <td>${esc(r.month||"–")}</td>
+    </tr>`).join("");
+
+  document.getElementById("content").innerHTML = `
+    <div class="hero">
+      <h2>👤 Abu Salim — My Overview</h2>
+      <p>Every CHS you've personally closed, live from the CHS HOTO sheet — capacity, floors, pincode/cluster and closure stage for each society.</p>
+    </div>
+    ${total===0 ? `<div class="banner">No rows in the sheet are currently tagged to the BDM name "Abu Salim". If your closures are logged under a different spelling in "Sales Person Name" / e-mail, let me know the exact variant and I'll add it to the name-matching rules.</div>` : ""}
+    <div class="grid kpi">
+      ${kpiCard(total, "Societies Closed")}
+      ${kpiCard(fmt(cap,0)+" kWp", "Total DC Capacity")}
+      ${kpiCard(fmt(avgCap,1)+" kWp", "Avg Capacity / Society")}
+      ${kpiCard(byCluster.size, "Clusters Covered")}
+      ${kpiCard(topFloor? (topFloor.floorsAbove??"–"):"–", "Highest Floor CHS", topFloor? esc(topFloor.projectName):"")}
+    </div>
+    <div class="grid cols2">
+      <div class="card">
+        <div class="section-title">Month-wise closures</div>
+        ${chartCanvas("asMonthChart")}
+      </div>
+      <div class="card">
+        <div class="section-title">Capacity share by cluster</div>
+        ${chartCanvas("asClusterPie")}
+      </div>
+    </div>
+    <div class="grid kpi" style="grid-template-columns:repeat(2,1fr);">
+      ${kpiCard(topCapSociety? esc(topCapSociety.projectName):"–", "Largest Society (by capacity)", topCapSociety? fmt(topCapSociety.dcCapacity,2)+" kWp":"")}
+      ${kpiCard(topPin? esc(topPin.key):"–", "Top Pincode", topPin? fmt(topPin.value,0)+" kWp":"")}
+    </div>
+    <div class="section-title">Cluster breakdown</div>
+    <div class="card">${renderRankedTable(clusterList, "Cluster", "DC Capacity (kWp)")}</div>
+    <div class="section-title">All my societies (click a row for full details)</div>
+    <div class="card" style="overflow-x:auto;">
+      <table class="dt">
+        <thead><tr><th>Society</th><th>Cluster</th><th>Pincode</th><th>DC Capacity (kWp)</th><th>Floors</th><th>Closure Stage</th><th>Month</th></tr></thead>
+        <tbody>${societyRows || '<tr><td colspan=7 style="color:#9aa4bd;padding:16px;">No societies yet</td></tr>'}</tbody>
+      </table>
+    </div>
+  `;
+  document.querySelectorAll(".asRow").forEach(tr=>tr.addEventListener("click", ()=>{
+    const r = rows.find(x=>String(x.id)===tr.dataset.id);
+    if(r) openProjectModal(r);
+  }));
+  drawChart("asMonthChart", { type:"line", data:{ labels:months, datasets:[{ label:"Societies", data:months.map(m=>byMonth.get(m).length), borderColor:"#2bb6e8", backgroundColor:"rgba(43,182,232,.15)", fill:true, tension:.35 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, onClick:drillOnClick(months, m=>byMonth.get(m)) } });
+  const clusterClick = clusterList.map(x=>({key:x.key, rows:x.rows}));
+  drawChart("asClusterPie", { type:"doughnut", data:{ labels:clusterList.map(x=>x.key), datasets:[{ data:clusterList.map(x=>x.value), backgroundColor: clusterList.map(x=>CLUSTER_COLORS[x.key]||"#8ea0c9") }] }, options:{ responsive:true, maintainAspectRatio:false, onClick:drillOnClick(clusterClick) } });
+}
+
+/* ---- CENTRAL CLUSTER SPOTLIGHT ---- */
+function renderCentral(){
+  const rows = centralRows();
+  const total = rows.length;
+  const cap = sum(rows, r=>r.dcCapacity);
+  const byBDM = groupBy(rows, r=>r.bdm);
+  const byPin = groupBy(rows.filter(r=>r.pincode), r=>r.pincode);
+  const topBDM = leaderboardRows(byBDM, rs=>sum(rs,r=>r.dcCapacity))[0];
+  const topPin = leaderboardRows(byPin, rs=>sum(rs,r=>r.dcCapacity))[0];
+  const topFloor = rows.slice().sort((a,b)=>(b.floorsAbove||0)-(a.floorsAbove||0))[0];
+  const manager = (CLUSTER_MAP.find(c=>c.cluster===CENTRAL_CLUSTER)||{}).manager || "Shyamwant Yadav";
+
+  const byMonth = groupBy(rows, r=>r.month);
+  const months = [...byMonth.keys()];
+
+  document.getElementById("content").innerHTML = `
+    <div class="hero">
+      <h2>⭐ Mumbai Central Line — your cluster</h2>
+      <p>Cluster Ops Manager: <b>${esc(manager)}</b> · Live from CHS HOTO sheet · Pincode-based tagging (add Pincode column for full accuracy)</p>
+    </div>
+    ${unmappedBanner(mumbaiRows())}
+    <div class="grid kpi">
+      ${kpiCard(total, "Projects Onboarded")}
+      ${kpiCard(fmt(cap,0)+" kWp", "Total DC Capacity")}
+      ${kpiCard(topBDM? esc(topBDM.key):"–", "Top BDM", topBDM? fmt(topBDM.value,0)+" kWp":"")}
+      ${kpiCard(topPin? esc(topPin.key):"–", "Top Pincode", topPin? fmt(topPin.value,0)+" kWp":"")}
+      ${kpiCard(topFloor? (topFloor.floorsAbove??"–"):"–", "Highest Floor CHS", topFloor? esc(topFloor.projectName):"")}
+    </div>
+    <div class="grid cols2">
+      <div class="card">
+        <div class="section-title">Month-wise onboarding trend <span class="tag">Central</span></div>
+        ${chartCanvas("centralMonthChart")}
+      </div>
+      <div class="card">
+        <div class="section-title">Capacity share by BDM</div>
+        ${chartCanvas("centralBDMPie")}
+      </div>
+    </div>
+    <div class="section-title">BDM Leaderboard — Central Cluster</div>
+    <div class="card">${renderRankedTable(leaderboardRows(byBDM, rs=>sum(rs,r=>r.dcCapacity)), "BDM", "DC Capacity (kWp)")}</div>
+    <div class="section-title">Pincode Leaderboard — Central Cluster</div>
+    <div class="card">${renderRankedTable(leaderboardRows(byPin, rs=>sum(rs,r=>r.dcCapacity)), "Pincode", "DC Capacity (kWp)")}</div>
+  `;
+  drawChart("centralMonthChart", { type:"line", data:{ labels:months, datasets:[{ label:"Projects", data:months.map(m=>byMonth.get(m).length), borderColor:"#2bb6e8", backgroundColor:"rgba(43,182,232,.15)", fill:true, tension:.35 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, onClick:drillOnClick(months, m=>byMonth.get(m)) } });
+  const bdmList = leaderboardRows(byBDM, rs=>sum(rs,r=>r.dcCapacity)).slice(0,8);
+  drawChart("centralBDMPie", { type:"doughnut", data:{ labels:bdmList.map(x=>x.key), datasets:[{ data:bdmList.map(x=>x.value), backgroundColor:PALETTE }] }, options:{ responsive:true, maintainAspectRatio:false, onClick:drillOnClick(bdmList) } });
+}
+
+/* ---- MUMBAI OVERVIEW ---- */
+function renderMumbai(){
+  const rows = mumbaiRows();
+  const byCluster = groupBy(rows, r=>r.cluster);
+  const order = [...MUMBAI_CLUSTERS, "Unmapped"];
+  const clusterStats = order.map(c=>({ cluster:c, rows: byCluster.get(c)||[] }))
+    .map(x=>({ ...x, count:x.rows.length, cap:sum(x.rows,r=>r.dcCapacity) }));
+  const ranked = clusterStats.filter(c=>c.cluster!=="Unmapped").slice().sort((a,b)=>b.cap-a.cap);
+  const leaderCluster = ranked[0]?.cluster, laggardCluster = ranked[ranked.length-1]?.cluster;
+
+  const cards = clusterStats.map(c=>{
+    const isLeader = c.cluster===leaderCluster && c.count>0;
+    const isLaggard = c.cluster===laggardCluster && ranked.length>1 && c.count>0;
+    const manager = (CLUSTER_MAP.find(m=>m.cluster===c.cluster)||{}).manager || "—";
+    return `<div class="card" style="border-top:4px solid ${CLUSTER_COLORS[c.cluster]||'#ccc'};">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <b style="color:var(--navy);">${esc(c.cluster)}</b>
+        ${isLeader? '<span class="badge green blink-green">LEADING</span>' : (isLaggard? '<span class="badge red blink-red">LOWEST</span>' : '')}
+      </div>
+      <div style="font-size:22px;font-weight:800;margin-top:6px;">${c.count} <span style="font-size:11px;color:var(--muted);font-weight:600;">projects</span></div>
+      <div style="font-size:13px;color:var(--orange);font-weight:700;">${fmt(c.cap,0)} kWp</div>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">Ops Manager: ${esc(manager)}</div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("content").innerHTML = `
+    ${unmappedBanner(rows)}
+    <div class="grid" style="grid-template-columns:repeat(4,1fr);">${cards}</div>
+    <div class="grid cols2">
+      <div class="card"><div class="section-title">Capacity by cluster</div>${chartCanvas("mumClusterBar")}</div>
+      <div class="card"><div class="section-title">Project count by cluster</div>${chartCanvas("mumClusterPie")}</div>
+    </div>
+    <div class="section-title">Cluster leaderboard — capacity onboarded</div>
+    <div class="card">${renderRankedTable(clusterStats.filter(c=>c.count>0).map(c=>({key:c.cluster,value:c.cap,count:c.count})).sort((a,b)=>b.value-a.value), "Cluster","DC Capacity (kWp)")}</div>
+  `;
+  const labeled = clusterStats.filter(c=>c.count>0);
+  const labeledClick = labeled.map(c=>({key:c.cluster, rows:c.rows}));
+  drawChart("mumClusterBar", { type:"bar", data:{ labels:labeled.map(c=>c.cluster), datasets:[{ label:"kWp", data:labeled.map(c=>c.cap), backgroundColor: labeled.map(c=>CLUSTER_COLORS[c.cluster]) }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, onClick:drillOnClick(labeledClick) } });
+  drawChart("mumClusterPie", { type:"pie", data:{ labels:labeled.map(c=>c.cluster), datasets:[{ data:labeled.map(c=>c.count), backgroundColor: labeled.map(c=>CLUSTER_COLORS[c.cluster]) }] }, options:{ responsive:true, maintainAspectRatio:false, onClick:drillOnClick(labeledClick) } });
+}
+
+/* ---- CLUSTER EXPLORER ---- */
+function renderClusterExplorer(){
+  const rows = mumbaiRows();
+  const clusters = ["All", ...MUMBAI_CLUSTERS, "Unmapped"];
+  document.getElementById("content").innerHTML = `
+    ${unmappedBanner(rows)}
+    <div class="filters"><label class="pill">Cluster
+      <select id="clusterSel">${clusters.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("")}</select>
+    </label></div>
+    <div id="clusterBody"></div>
+  `;
+  document.getElementById("clusterSel").addEventListener("change", e=>fillClusterBody(rows, e.target.value));
+  fillClusterBody(rows, "All");
+}
+function fillClusterBody(rows, sel){
+  const filtered = sel==="All" ? rows : rows.filter(r=>r.cluster===sel);
+  const byBDM = groupBy(filtered, r=>r.bdm);
+  const byPin = groupBy(filtered.filter(r=>r.pincode), r=>r.pincode);
+  const cap = sum(filtered, r=>r.dcCapacity);
+  document.getElementById("clusterBody").innerHTML = `
+    <div class="grid kpi">${kpiCard(filtered.length,"Projects")}${kpiCard(fmt(cap,0)+" kWp","DC Capacity")}${kpiCard(byBDM.size,"Active BDMs")}${kpiCard(byPin.size,"Pincodes covered")}</div>
+    <div class="grid cols2">
+      <div class="card"><div class="section-title">BDM-wise capacity</div>${chartCanvas("cxBDMChart")}</div>
+      <div class="card"><div class="section-title">Pincode-wise capacity</div>${chartCanvas("cxPinChart")}</div>
+    </div>
+    <div class="section-title">Project details — ${esc(sel)}</div>
+    <div class="card">${renderRankedTable(leaderboardRows(byBDM, rs=>sum(rs,r=>r.dcCapacity)), "BDM", "DC Capacity (kWp)")}</div>
+  `;
+  const bdmList = leaderboardRows(byBDM, rs=>sum(rs,r=>r.dcCapacity)).slice(0,10);
+  const pinList = leaderboardRows(byPin, rs=>sum(rs,r=>r.dcCapacity)).slice(0,10);
+  drawChart("cxBDMChart", { type:"bar", data:{ labels:bdmList.map(x=>x.key), datasets:[{ data:bdmList.map(x=>x.value), backgroundColor:"#2bb6e8" }] }, options:{ indexAxis:"y", responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, onClick:drillOnClick(bdmList) } });
+  drawChart("cxPinChart", { type:"bar", data:{ labels:pinList.map(x=>x.key), datasets:[{ data:pinList.map(x=>x.value), backgroundColor:"#283a90" }] }, options:{ indexAxis:"y", responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, onClick:drillOnClick(pinList) } });
+}
+
+/* ---- BDM LEADERBOARD ---- */
+function renderBDM(){
+  const rows = mumbaiRows();
+  const byBDM = groupBy(rows, r=>r.bdm);
+  const list = leaderboardRows(byBDM, rs=>sum(rs,r=>r.dcCapacity));
+  const listCount = leaderboardRows(byBDM, rs=>rs.length);
+  document.getElementById("content").innerHTML = `
+    ${unmappedBanner(rows)}
+    <div class="grid cols2">
+      <div class="card"><div class="section-title">Top BDMs by capacity (kWp)</div>${chartCanvas("bdmCapChart")}</div>
+      <div class="card"><div class="section-title">Top BDMs by number of cases</div>${chartCanvas("bdmCountChart")}</div>
+    </div>
+    <div class="section-title">Full BDM leaderboard <span class="tag">Capacity</span></div>
+    <div class="card">${renderRankedTable(list, "BDM", "DC Capacity (kWp)")}</div>
+  `;
+  const top = list.slice(0,10), topc = listCount.slice(0,10);
+  drawChart("bdmCapChart", { type:"bar", data:{ labels:top.map(x=>x.key), datasets:[{ data:top.map(x=>x.value), backgroundColor:"#2bb6e8" }] }, options:{ indexAxis:"y", responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, onClick:drillOnClick(top) } });
+  drawChart("bdmCountChart", { type:"bar", data:{ labels:topc.map(x=>x.key), datasets:[{ data:topc.map(x=>x.value), backgroundColor:"#283a90" }] }, options:{ indexAxis:"y", responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, onClick:drillOnClick(topc) } });
+}
+
+/* ---- PINCODE LEADERBOARD ---- */
+function renderPincode(){
+  const rows = mumbaiRows().filter(r=>r.pincode);
+  const byPin = groupBy(rows, r=>r.pincode);
+  const list = leaderboardRows(byPin, rs=>sum(rs,r=>r.dcCapacity));
+  document.getElementById("content").innerHTML = `
+    ${unmappedBanner(mumbaiRows())}
+    <div class="card"><div class="section-title">Top pincodes by capacity</div>${chartCanvas("pinChart","chart-wrap tall")}</div>
+    <div class="section-title">Pincode leaderboard</div>
+    <div class="card">${renderRankedTable(list, "Pincode", "DC Capacity (kWp)")}</div>
+  `;
+  const top = list.slice(0,15);
+  drawChart("pinChart", { type:"bar", data:{ labels:top.map(x=>`${x.key} (${(x.rows[0]||{}).cluster||''})`), datasets:[{ data:top.map(x=>x.value), backgroundColor: top.map(x=>CLUSTER_COLORS[(x.rows[0]||{}).cluster]||"#2bb6e8") }] }, options:{ indexAxis:"y", responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, onClick:drillOnClick(top) } });
+}
+
+/* ---- HIGHEST FLOOR SOCIETIES ---- */
+function renderFloors(){
+  const rows = mumbaiRows();
+  const clusters = ["All", ...MUMBAI_CLUSTERS, "Unmapped"];
+  document.getElementById("content").innerHTML = `
+    ${unmappedBanner(rows)}
+    <div class="filters"><label class="pill">Cluster <select id="floorClusterSel">${clusters.map(c=>`<option>${esc(c)}</option>`).join("")}</select></label></div>
+    <div id="floorBody"></div>
+  `;
+  document.getElementById("floorClusterSel").addEventListener("change", e=>fillFloorBody(rows,e.target.value));
+  fillFloorBody(rows,"All");
+}
+function fillFloorBody(rows, sel){
+  const filtered = (sel==="All"?rows:rows.filter(r=>r.cluster===sel)).filter(r=>r.floorsAbove!==null).sort((a,b)=>b.floorsAbove-a.floorsAbove).slice(0,25);
+  const trs = filtered.map((r,i)=>`<tr class="${i===0?'rank1':''}"><td>${i+1}</td><td>${esc(r.projectName)} ${i===0?'<span class="badge green blink-green">TALLEST</span>':''}</td><td>${esc(r.cluster)}</td><td>${r.floorsAbove}</td><td>${fmt(r.dcCapacity,0)} kWp</td><td>${esc(r.bdm)}</td></tr>`).join("");
+  document.getElementById("floorBody").innerHTML = `<div class="card"><table class="dt"><thead><tr><th>#</th><th>Society</th><th>Cluster</th><th>Floors (above ground)</th><th>DC Capacity</th><th>BDM</th></tr></thead><tbody>${trs||'<tr><td colspan=6 style="padding:16px;color:#9aa4bd;">No data</td></tr>'}</tbody></table></div>`;
+}
+
+/* ---- HIGHEST CAPACITY SOCIETIES ---- */
+function renderCapacity(){
+  const rows = mumbaiRows();
+  const clusters = ["All", ...MUMBAI_CLUSTERS, "Unmapped"];
+  const bdms = ["All", ...new Set(rows.map(r=>r.bdm))].sort();
+  document.getElementById("content").innerHTML = `
+    ${unmappedBanner(rows)}
+    <div class="filters">
+      <label class="pill">Cluster <select id="capClusterSel">${clusters.map(c=>`<option>${esc(c)}</option>`).join("")}</select></label>
+      <label class="pill">BDM <select id="capBDMSel">${bdms.map(c=>`<option>${esc(c)}</option>`).join("")}</select></label>
+    </div>
+    <div id="capBody"></div>
+  `;
+  const refresh = ()=>{
+    const cSel = document.getElementById("capClusterSel").value;
+    const bSel = document.getElementById("capBDMSel").value;
+    let f = rows;
+    if(cSel!=="All") f = f.filter(r=>r.cluster===cSel);
+    if(bSel!=="All") f = f.filter(r=>r.bdm===bSel);
+    fillCapBody(f);
+  };
+  document.getElementById("capClusterSel").addEventListener("change", refresh);
+  document.getElementById("capBDMSel").addEventListener("change", refresh);
+  fillCapBody(rows);
+}
+function fillCapBody(filtered){
+  const sorted = filtered.filter(r=>r.dcCapacity!==null).sort((a,b)=>b.dcCapacity-a.dcCapacity).slice(0,25);
+  const trs = sorted.map((r,i)=>`<tr class="${i===0?'rank1':''}"><td>${i+1}</td><td>${esc(r.projectName)} ${i===0?'<span class="badge green blink-green">HIGHEST</span>':''}</td><td>${esc(r.cluster)}</td><td>${esc(r.city)}</td><td>${fmt(r.dcCapacity,2)} kWp</td><td>${esc(r.bdm)}</td></tr>`).join("");
+  document.getElementById("capBody").innerHTML = `<div class="card"><table class="dt"><thead><tr><th>#</th><th>Society</th><th>Cluster</th><th>City</th><th>DC Capacity</th><th>BDM</th></tr></thead><tbody>${trs||'<tr><td colspan=6 style="padding:16px;color:#9aa4bd;">No data</td></tr>'}</tbody></table></div>`;
+}
+
+/* ---- GENERIC CATEGORY BREAKDOWN TAB ---- */
+function renderCategoryTab(field, note){
+  const rows = mumbaiRows();
+  const byCat = groupBy(rows, r=>r[field] || "Unspecified");
+  const catList = leaderboardRows(byCat, rs=>rs.length, rs=>sum(rs,r=>r.dcCapacity));
+  document.getElementById("content").innerHTML = `
+    ${unmappedBanner(rows)}
+    ${note? `<div class="banner">${note}</div>` : ""}
+    <div class="grid cols2">
+      <div class="card"><div class="section-title">Project count by category</div>${chartCanvas("catPie")}</div>
+      <div class="card"><div class="section-title">Capacity (kWp) by category</div>${chartCanvas("catBar")}</div>
+    </div>
+    <div class="section-title">Cluster-wise split</div>
+    <div class="card" id="catClusterTable"></div>
+  `;
+  drawChart("catPie", { type:"doughnut", data:{ labels:catList.map(x=>x.key), datasets:[{ data:catList.map(x=>x.value), backgroundColor:PALETTE }] }, options:{ responsive:true, maintainAspectRatio:false, onClick:drillOnClick(catList) } });
+  drawChart("catBar", { type:"bar", data:{ labels:catList.map(x=>x.key), datasets:[{ data:catList.map(x=>x.count), backgroundColor:PALETTE }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, onClick:drillOnClick(catList) } });
+  const cats = catList.map(x=>x.key);
+  const clusters = [...MUMBAI_CLUSTERS,"Unmapped"];
+  let thead = `<tr><th>Cluster</th>${cats.map(c=>`<th>${esc(c)}</th>`).join("")}<th>Total</th></tr>`;
+  let tbody = clusters.map(cl=>{
+    const clRows = rows.filter(r=>r.cluster===cl);
+    const cells = cats.map(c=> clRows.filter(r=>(r[field]||"Unspecified")===c).length);
+    return `<tr><td><b>${esc(cl)}</b></td>${cells.map(c=>`<td>${c||"–"}</td>`).join("")}<td><b>${clRows.length}</b></td></tr>`;
+  }).join("");
+  document.getElementById("catClusterTable").innerHTML = `<table class="dt"><thead>${thead}</thead><tbody>${tbody}</tbody></table>`;
+}
+
+/* ---- MAP ---- */
+/* NOTE on this tab: there is no way to embed a real single Google Map with many custom
+   pins on it without a paid/keyed Google Maps JavaScript API (not loadable here — only
+   Chart.js/Grid.js/Mermaid are permitted), and the free third-party static-map alternative
+   (staticmap.openstreetmap.de) that could do this without a key is currently unreachable
+   (timed out when tested). So instead: every plottable lead — previously this silently
+   filtered down to Mumbai-only, which is why most leads looked "missing" — is shown as a
+   dot positioned by its real lat/long on a relative layout, and clicking a dot opens a
+   genuine embedded Google Maps iframe (real map tiles, real pin) for that one lead. That
+   part was always real; the coverage was the bug.  */
+function plottableRows(){ return RECORDS.filter(r=>r.lat && r.lng); }
+function renderMap(){
+  const scopeAll = RECORDS;
+  const plottableAll = plottableRows();
+  document.getElementById("content").innerHTML = `
+    ${unmappedBanner(mumbaiRows())}
+    <div class="filters"><label class="pill">Scope
+      <select id="mapScopeSel">
+        <option value="All">All (${plottableAll.length} of ${scopeAll.length})</option>
+        <option value="Mumbai">Mumbai only</option>
+        <option value="Pune">Pune only</option>
+        ${MUMBAI_CLUSTERS.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("")}
+      </select>
+    </label></div>
+    <div id="mapBody"></div>
+  `;
+  document.getElementById("mapScopeSel").addEventListener("change", e=>fillMapBody(e.target.value));
+  fillMapBody("All");
+}
+function fillMapBody(scope){
+  let scoped = RECORDS;
+  if(scope==="Mumbai") scoped = RECORDS.filter(r=>r.city==="Mumbai");
+  else if(scope==="Pune") scoped = RECORDS.filter(r=>r.city && r.city!=="Mumbai");
+  else if(scope!=="All") scoped = RECORDS.filter(r=>r.cluster===scope);
+  const rows = scoped.filter(r=>r.lat && r.lng);
+  const skipped = scoped.length - rows.length;
+  const body = document.getElementById("mapBody");
+  if(rows.length===0){
+    body.innerHTML = `<div class="card">No plottable coordinates in this scope yet.</div>`;
+    return;
+  }
+  const lats = rows.map(r=>r.lat), lngs = rows.map(r=>r.lng);
+  const minLat=Math.min(...lats), maxLat=Math.max(...lats), minLng=Math.min(...lngs), maxLng=Math.max(...lngs);
+  const pad = 0.02;
+  const dots = rows.map(r=>{
+    const x = ((r.lng-(minLng-pad))/((maxLng+pad)-(minLng-pad)))*100;
+    const y = 100 - ((r.lat-(minLat-pad))/((maxLat+pad)-(minLat-pad)))*100;
+    return `<div class="mapdot ${r.goodZero==='Good Zero'?'gz':''}" style="left:${x}%;top:${y}%;" data-id="${r.id}" title="${esc(r.projectName)}"></div>`;
+  }).join("");
+  body.innerHTML = `
+    <div class="banner ok">📍 Plotting ${rows.length} of ${scoped.length} societies in this scope with parseable coordinates${skipped? ` (${skipped} use shortened Google Maps links or have no coordinate at all — open them directly from Project Details)`:""}. This is a relative position layout (real lat/long spacing) — click any dot for a genuine embedded Google Map of that lead.</div>
+    <div class="legend-row"><span><span class="legend-dot" style="background:#2bb6e8;"></span>Standard project</span><span><span class="legend-dot" style="background:#1fae5b;"></span>Good Zero project</span></div>
+    <div class="mapwrap" id="mapArea">${dots}</div>
+  `;
+  document.querySelectorAll(".mapdot").forEach(el=>{
+    el.addEventListener("click", (ev)=>{
+      const r = rows.find(x=>String(x.id)===el.dataset.id);
+      showMapPopup(ev, r);
+    });
+  });
+}
+function showMapPopup(ev, r){
+  document.querySelectorAll(".popup").forEach(p=>p.remove());
+  const mapArea = document.getElementById("mapArea");
+  const rect = mapArea.getBoundingClientRect();
+  const pop = document.createElement("div");
+  pop.className = "popup";
+  pop.style.left = Math.min(ev.clientX - rect.left + 10, rect.width-240) + "px";
+  pop.style.top = Math.max(ev.clientY - rect.top - 20, 5) + "px";
+  pop.innerHTML = `
+    <span class="closebtn" style="float:right;">×</span>
+    <h4>${esc(r.projectName)}</h4>
+    <div class="row"><span>Cluster</span><b>${esc(r.cluster)}</b></div>
+    <div class="row"><span>Capacity</span><b>${fmt(r.dcCapacity,2)} kWp</b></div>
+    <div class="row"><span>Floors</span><b>${r.floorsAbove??'–'}</b></div>
+    <div class="row"><span>Good Zero</span><b>${esc(r.goodZero)}</b></div>
+    <div class="row"><span>Module</span><b>${esc(r.moduleTech)}</b></div>
+    <div class="row"><span>Inverter</span><b>${esc(r.inverterType)}</b></div>
+    ${r.lat && r.lng ? `<iframe src="https://www.google.com/maps?q=${r.lat},${r.lng}&z=16&output=embed" style="width:100%;height:130px;border:0;border-radius:8px;margin-top:8px;" loading="lazy"></iframe>` : ""}
+    <button class="btn orange" id="popDetailBtn">View full details →</button>
+  `;
+  mapArea.appendChild(pop);
+  pop.querySelector(".closebtn").addEventListener("click", ()=>pop.remove());
+  pop.querySelector("#popDetailBtn").addEventListener("click", ()=>openProjectModal(r));
+}
+
+/* ---- PROJECT DETAILS EXPLORER ---- */
+function renderProjects(){
+  const rows = RECORDS.slice().sort((a,b)=> (b.timestamp||"").localeCompare(a.timestamp||""));
+  document.getElementById("content").innerHTML = `
+    ${unmappedBanner(mumbaiRows())}
+    <div class="filters searchbar">
+      <input type="text" id="projSearch" placeholder="Search society, BDM, pincode…" style="width:280px;">
+      <label class="pill">City <select id="projCitySel"><option>All</option>${[...new Set(RECORDS.map(r=>r.city).filter(Boolean))].sort().map(c=>`<option>${esc(c)}</option>`).join("")}</select></label>
+    </div>
+    <div class="card"><table class="dt" id="projTable"></table></div>
+  `;
+  const render = ()=>{
+    const q = document.getElementById("projSearch").value.toLowerCase();
+    const city = document.getElementById("projCitySel").value;
+    let f = rows;
+    if(city!=="All") f = f.filter(r=>r.city===city);
+    if(q) f = f.filter(r=> (r.projectName+r.bdm+r.pincode+r.city).toLowerCase().includes(q));
+    f = f.slice(0,150);
+    const trs = f.map(r=>`<tr class="projrow" data-id="${r.id}" style="cursor:pointer;"><td>${esc(r.month)}</td><td>${esc(r.projectName)}</td><td>${esc(r.city)}</td><td>${esc(r.cluster)}</td><td>${esc(r.bdm)}</td><td>${fmt(r.dcCapacity,2)}</td><td>${r.floorsAbove??'–'}</td><td>${esc(r.closureStage)}</td></tr>`).join("");
+    document.getElementById("projTable").innerHTML = `<thead><tr><th>Month</th><th>Society</th><th>City</th><th>Cluster</th><th>BDM</th><th>DC (kWp)</th><th>Floors</th><th>Stage</th></tr></thead><tbody>${trs}</tbody>`;
+    document.querySelectorAll(".projrow").forEach(tr=>tr.addEventListener("click", ()=>{
+      const r = RECORDS.find(x=>String(x.id)===tr.dataset.id);
+      openProjectModal(r);
+    }));
+  };
+  document.getElementById("projSearch").addEventListener("input", render);
+  document.getElementById("projCitySel").addEventListener("change", render);
+  render();
+}
+/* ============================= MEETING TRACKER: RENDERERS ============================= */
+let MRECORDS = [];
+function countableM(rows){ return rows.filter(r=>r.isCountable); }
+function bdmColor(name, list){ const i = list.indexOf(name); return PALETTE[((i<0?0:i))%PALETTE.length]; }
+
+function openMeetingModal(r){
+  const root = document.getElementById("modalRoot");
+  const fields = [
+    ["Date", r.dateText+" ("+r.weekday+")"], ["Month", r.month], ["Week", r.week], ["Quarter", r.quarter],
+    ["BDM", r.bdm], ["Society", r.society], ["Location / Area", r.location||"—"],
+    ["Meeting Type", r.meetingType], ["Followup #", r.followupNum??"—"],
+    ["Capacity", r.capacity!==null? fmt(r.capacity,1)+" kWp":"—"], ["Capacity Type", r.capacityType||"—"],
+    ["Remark", r.remark||"—"],
+  ];
+  root.innerHTML = `<div class="modal-bg" id="mmodalBg"><div class="modal">
+    <span class="closebtn" id="mmodalClose">×</span>
+    <h3>${esc(r.society)}</h3>
+    <div class="detail-grid">${fields.map(([k,v])=>`<div class="k">${k}</div><div class="v">${esc(v??'—')}</div>`).join("")}</div>
+  </div></div>`;
+  document.getElementById("mmodalClose").addEventListener("click", ()=>root.innerHTML="");
+  document.getElementById("mmodalBg").addEventListener("click", (e)=>{ if(e.target.id==="mmodalBg") root.innerHTML=""; });
+}
+function openMeetingDrillModal(title, rows){
+  const root = document.getElementById("modalRoot");
+  const sorted = (rows||[]).slice().sort((a,b)=>(b.date?b.date.getTime():0)-(a.date?a.date.getTime():0));
+  const trs = sorted.slice(0,150).map(r=>`<tr class="mdrillrow" data-id="${r.id}" style="cursor:pointer;"><td>${esc(r.dateText)}</td><td>${esc(r.society)}</td><td>${esc(r.bdm)}</td><td>${esc(r.meetingType)}</td><td>${esc(r.location||'—')}</td></tr>`).join("");
+  root.innerHTML = `<div class="modal-bg" id="mdrillBg"><div class="modal">
+    <span class="closebtn" id="mdrillClose">×</span>
+    <h3>${esc(title)} <span class="tag">${rows.length} meeting${rows.length===1?'':'s'}</span></h3>
+    <table class="dt"><thead><tr><th>Date</th><th>Society</th><th>BDM</th><th>Type</th><th>Area</th></tr></thead>
+    <tbody>${trs||'<tr><td colspan=5 style="padding:16px;color:#9aa4bd;">No meetings in this segment</td></tr>'}</tbody></table>
+  </div></div>`;
+  document.getElementById("mdrillClose").addEventListener("click", ()=>root.innerHTML="");
+  document.getElementById("mdrillBg").addEventListener("click", (e)=>{ if(e.target.id==="mdrillBg") root.innerHTML=""; });
+  document.querySelectorAll(".mdrillrow").forEach(tr=>tr.addEventListener("click", ()=>{
+    const r = MRECORDS.find(x=>String(x.id)===tr.dataset.id);
+    if(r) openMeetingModal(r);
+  }));
+}
+function drillOnClickM(listOrLabels, getter){
+  return (evt, elements)=>{
+    if(!elements || !elements.length) return;
+    const idx = elements[0].index;
+    if(getter){ const label = listOrLabels[idx]; openMeetingDrillModal(label, getter(label, idx) || []); }
+    else { const entry = listOrLabels[idx]; if(entry) openMeetingDrillModal(entry.key, entry.rows); }
+  };
+}
+
+/* ---- BDM OVERVIEW (fresh/followup/reschedule + max society) ---- */
+function renderMTOverview(){
+  const all = MRECORDS;
+  const countable = countableM(all);
+  const byBDM = groupBy(all, r=>r.bdm);
+  const bdmNames = [...byBDM.keys()];
+  const stats = bdmNames.map(name=>{
+    const rows = byBDM.get(name);
+    const fresh = rows.filter(r=>r.meetingType==="Fresh").length;
+    const followup = rows.filter(r=>r.meetingType==="Followup").length;
+    const resched = rows.filter(r=>r.meetingType==="Rescheduled").length;
+    const total = fresh+followup;
+    const bySociety = groupBy(rows.filter(r=>r.isCountable), r=>r.society);
+    const topSociety = [...bySociety.entries()].map(([k,v])=>({key:k,count:v.length})).sort((a,b)=>b.count-a.count)[0];
+    return { name, fresh, followup, resched, total, topSociety, rows };
+  }).sort((a,b)=>b.total-a.total);
+  const totalMeetings = countable.length;
+  const topBDM = stats[0];
+  const mostFollowup = stats.slice().sort((a,b)=>b.followup-a.followup)[0];
+  const mostFresh = stats.slice().sort((a,b)=>b.fresh-a.fresh)[0];
+  const societyAll = groupBy(countable, r=>r.society);
+  const topSocietyOverall = [...societyAll.entries()].map(([k,v])=>({key:k,count:v.length})).sort((a,b)=>b.count-a.count)[0];
+
+  document.getElementById("content").innerHTML = `
+    <div class="hero">
+      <h2>🗓️ Meeting Tracker — BDM Overview</h2>
+      <p>Fresh, Followup and Rescheduled meetings for every BDM — live from the meeting log. Rescheduled meetings are tracked but excluded from all "total meeting" counts.</p>
+    </div>
+    <div class="grid kpi">
+      ${kpiCard(totalMeetings, "Total Meetings (Fresh+Followup)")}
+      ${kpiCard(bdmNames.length, "Active BDMs")}
+      ${kpiCard(topBDM? esc(topBDM.name):"–", "Top BDM (Total)", topBDM? topBDM.total+" meetings":"")}
+      ${kpiCard(mostFollowup? esc(mostFollowup.name):"–", "Most Followup Meetings", mostFollowup? mostFollowup.followup+" followups":"")}
+      ${kpiCard(topSocietyOverall? esc(topSocietyOverall.key):"–", "Most-Met Society (overall)", topSocietyOverall? topSocietyOverall.count+" meetings":"")}
+    </div>
+    <div class="grid cols2">
+      <div class="card"><div class="section-title">Total meetings by BDM <span class="tag">Fresh+Followup</span></div>${chartCanvas("mtOverviewBar")}</div>
+      <div class="card"><div class="section-title">Share of meetings by BDM</div>${chartCanvas("mtOverviewPie")}</div>
+    </div>
+    <div class="section-title">BDM-wise breakdown</div>
+    <div class="card" style="overflow-x:auto;">
+      <table class="dt"><thead><tr><th>#</th><th>BDM</th><th>Fresh</th><th>Followup</th><th>Rescheduled</th><th>Total (excl. resched.)</th><th>Most-Met Society</th></tr></thead>
+      <tbody>${stats.map((s,i)=>{
+        const isTop=i===0, isLast=i===stats.length-1 && stats.length>1;
+        const badge = isTop? '<span class="badge green blink-green">TOP</span>' : (isLast? '<span class="badge red blink-red">LOWEST</span>' : '');
+        return `<tr class="${isTop?'rank1':(isLast?'ranklast':'')}"><td>${i+1}</td><td>${esc(s.name)} ${badge}</td><td>${s.fresh}</td><td>${s.followup}</td><td>${s.resched}</td><td>${s.total}</td><td>${s.topSociety? esc(s.topSociety.key)+' ('+s.topSociety.count+')':'—'}</td></tr>`;
+      }).join("")}</tbody></table>
+    </div>
+  `;
+  const barClick = stats.map(s=>({key:s.name, rows:countableM(s.rows)}));
+  drawChart("mtOverviewBar", { type:"bar", data:{ labels:stats.map(s=>s.name), datasets:[{ label:"Total meetings", data:stats.map(s=>s.total), backgroundColor:stats.map((s,i)=>bdmColor(s.name,bdmNames)) }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, onClick:drillOnClickM(barClick) } });
+  drawChart("mtOverviewPie", { type:"doughnut", data:{ labels:stats.map(s=>s.name), datasets:[{ data:stats.map(s=>s.total), backgroundColor:stats.map(s=>bdmColor(s.name,bdmNames)) }] }, options:{ responsive:true, maintainAspectRatio:false, onClick:drillOnClickM(barClick) } });
+}
+
+/* ---- MAX MET SOCIETY ---- */
+function renderMTMaxSociety(){
+  const countable = countableM(MRECORDS);
+  const bdmNames = [...new Set(MRECORDS.map(r=>r.bdm))].sort();
+  document.getElementById("content").innerHTML = `
+    <div class="hero"><h2>🏆 Max Met Society</h2><p>Which society has been met the most times — overall, or filtered to a single BDM.</p></div>
+    <div class="filters"><label class="pill">BDM <select id="mtMaxBdmSel"><option>All</option>${bdmNames.map(b=>`<option>${esc(b)}</option>`).join("")}</select></label></div>
+    <div id="mtMaxBody"></div>
+  `;
+  const fill = (bdm)=>{
+    const rows = bdm==="All" ? countable : countable.filter(r=>r.bdm===bdm);
+    const bySociety = groupBy(rows, r=>r.society);
+    const ranked = [...bySociety.entries()].map(([k,v])=>({key:k, count:v.length, fresh:v.filter(x=>x.meetingType==="Fresh").length, followup:v.filter(x=>x.meetingType==="Followup").length, rows:v})).sort((a,b)=>b.count-a.count).slice(0,30);
+    document.getElementById("mtMaxBody").innerHTML = `
+      <div class="grid kpi">${kpiCard(ranked[0]? esc(ranked[0].key):"–","Most-Met Society", ranked[0]? ranked[0].count+" meetings":"")}${kpiCard(bySociety.size,"Distinct Societies Met")}${kpiCard(rows.length,"Total Meetings")}</div>
+      <div class="card">${chartCanvas("mtMaxSocietyBar")}</div>
+      <div class="card" style="margin-top:14px;overflow-x:auto;"><table class="dt"><thead><tr><th>#</th><th>Society</th><th>Fresh</th><th>Followup</th><th>Total</th></tr></thead>
+      <tbody>${ranked.map((s,i)=>`<tr class="${i===0?'rank1':''}"><td>${i+1}</td><td>${esc(s.key)} ${i===0?'<span class="badge green blink-green">MOST MET</span>':''}</td><td>${s.fresh}</td><td>${s.followup}</td><td>${s.count}</td></tr>`).join("")}</tbody></table></div>
+    `;
+    const click = ranked.map(s=>({key:s.key, rows:s.rows}));
+    drawChart("mtMaxSocietyBar", { type:"bar", data:{ labels:ranked.map(s=>s.key), datasets:[{ label:"Meetings", data:ranked.map(s=>s.count), backgroundColor:"#2bb6e8" }] }, options:{ indexAxis:"y", responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, onClick:drillOnClickM(click) } });
+  };
+  document.getElementById("mtMaxBdmSel").addEventListener("change", e=>fill(e.target.value));
+  fill("All");
+}
+
+/* ---- AREA-WISE MEETINGS ---- */
+function renderMTArea(){
+  const countable = countableM(MRECORDS);
+  const byArea = groupBy(countable, r=>r.location || "Unspecified");
+  const ranked = [...byArea.entries()].map(([k,v])=>({key:k, count:v.length, rows:v})).sort((a,b)=>b.count-a.count);
+  document.getElementById("content").innerHTML = `
+    <div class="hero"><h2>📍 Area-wise Meetings</h2><p>Area/location is free text in the sheet (no fixed dropdown), so it's lightly normalized for casing and a few known spelling variants — not guess-corrected beyond that.</p></div>
+    <div class="grid kpi">${kpiCard(ranked[0]? esc(ranked[0].key):"–","Most-Visited Area", ranked[0]? ranked[0].count+" meetings":"")}${kpiCard(byArea.size,"Distinct Areas")}</div>
+    <div class="card">${chartCanvas("mtAreaBar")}</div>
+    <div class="card" style="margin-top:14px;">${renderRankedTable(ranked.map(r=>({key:r.key,value:r.count,count:r.count,rows:r.rows})), "Area", "Meetings")}</div>
+  `;
+  const click = ranked.map(r=>({key:r.key, rows:r.rows}));
+  drawChart("mtAreaBar", { type:"bar", data:{ labels:ranked.slice(0,20).map(r=>r.key), datasets:[{ label:"Meetings", data:ranked.slice(0,20).map(r=>r.count), backgroundColor:"#8fe0f7" }] }, options:{ indexAxis:"y", responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, onClick:drillOnClickM(click) } });
+}
+
+/* ---- GENERIC TIME-WISE TAB (day / week / month / quarter / year) ---- */
+const MT_GRAN = {
+  day:  { label:"Day",  keyFn:r=>r.date? r.date.toDateString() : r.dateText+" "+r.month, sortFn:r=>r.date? r.date.getTime():0, dispFn:k=>k },
+  week: { label:"Week", keyFn:r=>r.weekKey, sortFn:r=>r.weekSortKey, dispFn:k=>k },
+  month:{ label:"Month",keyFn:r=>r.month, sortFn:r=>r.monthSortKey, dispFn:k=>k },
+  quarter:{ label:"Quarter", keyFn:r=>r.quarter, sortFn:r=>r.quarterSortKey, dispFn:k=>k },
+  year: { label:"Year", keyFn:r=>String(r.year||"Unspecified"), sortFn:r=>r.year||0, dispFn:k=>k },
+};
+function renderMTTime(gran){
+  const cfg = MT_GRAN[gran];
+  const countable = countableM(MRECORDS);
+  const byPeriod = groupBy(countable, cfg.keyFn);
+  const periods = [...byPeriod.keys()].map(k=>({ key:k, sort: cfg.sortFn(byPeriod.get(k)[0]) })).sort((a,b)=>b.sort-a.sort).map(x=>x.key);
+  const trend = periods.slice().reverse();
+  document.getElementById("content").innerHTML = `
+    <div class="hero"><h2>🗓️ ${cfg.label}-wise Meetings — all BDMs</h2><p>Pick a ${cfg.label.toLowerCase()} to see each BDM's meeting count for that period, or read the trend above across every ${cfg.label.toLowerCase()} on record.</p></div>
+    <div class="card"><div class="section-title">Total meetings per ${cfg.label.toLowerCase()} (trend)</div>${chartCanvas("mtTrend_"+gran)}</div>
+    <div class="filters" style="margin-top:14px;"><label class="pill">${cfg.label} <select id="mtPeriodSel_${gran}">${periods.map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join("")}</select></label></div>
+    <div id="mtPeriodBody_${gran}"></div>
+  `;
+  drawChart("mtTrend_"+gran, { type:"line", data:{ labels:trend, datasets:[{ label:"Meetings", data:trend.map(p=>byPeriod.get(p).length), borderColor:"#2bb6e8", backgroundColor:"rgba(43,182,232,.15)", fill:true, tension:.3 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, onClick:drillOnClickM(trend, p=>byPeriod.get(p)) } });
+  const fillPeriod = (period)=>{
+    const rows = byPeriod.get(period) || [];
+    const byBDM = groupBy(rows, r=>r.bdm);
+    const stats = [...byBDM.entries()].map(([name,rs])=>({name, total:rs.length, fresh:rs.filter(x=>x.meetingType==="Fresh").length, followup:rs.filter(x=>x.meetingType==="Followup").length, rows:rs})).sort((a,b)=>b.total-a.total);
+    document.getElementById("mtPeriodBody_"+gran).innerHTML = `
+      <div class="grid kpi">${kpiCard(rows.length,"Meetings this "+cfg.label.toLowerCase())}${kpiCard(stats[0]? esc(stats[0].name):"–","Top BDM", stats[0]?stats[0].total+" meetings":"")}${kpiCard(byBDM.size,"Active BDMs")}</div>
+      <div class="card">${chartCanvas("mtPeriodBar_"+gran)}</div>
+      <div class="card" style="margin-top:14px;overflow-x:auto;">${renderRankedTable(stats.map(s=>({key:s.name,value:s.total,count:s.total})),"BDM","Meetings")}</div>
+    `;
+    const click = stats.map(s=>({key:s.name, rows:s.rows}));
+    drawChart("mtPeriodBar_"+gran, { type:"bar", data:{ labels:stats.map(s=>s.name), datasets:[{ label:"Meetings", data:stats.map(s=>s.total), backgroundColor:"#283a90" }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, onClick:drillOnClickM(click) } });
+  };
+  const sel = document.getElementById("mtPeriodSel_"+gran);
+  sel.addEventListener("change", e=>fillPeriod(e.target.value));
+  if(periods.length) fillPeriod(periods[0]);
+}
+function renderMTDay(){ renderMTTime("day"); }
+function renderMTWeek(){ renderMTTime("week"); }
+function renderMTMonth(){ renderMTTime("month"); }
+function renderMTQuarter(){ renderMTTime("quarter"); }
+function renderMTYear(){ renderMTTime("year"); }
+
+/* ---- COMPARISONS: this vs last (month / quarter / year) ---- */
+function renderMTCompare(gran){
+  const cfg = MT_GRAN[gran];
+  const countable = countableM(MRECORDS);
+  const byPeriod = groupBy(countable, cfg.keyFn);
+  const periods = [...byPeriod.keys()].map(k=>({ key:k, sort: cfg.sortFn(byPeriod.get(k)[0]) })).sort((a,b)=>b.sort-a.sort).map(x=>x.key);
+  if(periods.length < 2){
+    document.getElementById("content").innerHTML = `<div class="hero"><h2>${cfg.label} Comparison</h2><p>Not enough data yet — need at least two ${cfg.label.toLowerCase()}s on record.</p></div>`;
+    return;
+  }
+  const cur = periods[0], prev = periods[1];
+  const curRows = byPeriod.get(cur), prevRows = byPeriod.get(prev);
+  const curByBDM = groupBy(curRows, r=>r.bdm), prevByBDM = groupBy(prevRows, r=>r.bdm);
+  const bdmNames = [...new Set([...curByBDM.keys(), ...prevByBDM.keys()])];
+  const stats = bdmNames.map(name=>({ name, cur:(curByBDM.get(name)||[]).length, prev:(prevByBDM.get(name)||[]).length })).map(s=>({...s, delta:s.cur-s.prev}));
+  stats.sort((a,b)=>b.cur-a.cur);
+  const totalCur = curRows.length, totalPrev = prevRows.length;
+  const pctChange = totalPrev? (((totalCur-totalPrev)/totalPrev)*100) : null;
+  const best = stats.slice().sort((a,b)=>b.cur-a.cur)[0];
+  const mostImproved = stats.slice().sort((a,b)=>b.delta-a.delta)[0];
+  const biggestDrop = stats.slice().sort((a,b)=>a.delta-b.delta)[0];
+  document.getElementById("content").innerHTML = `
+    <div class="hero"><h2>📊 ${esc(cur)} vs ${esc(prev)}</h2><p>${cfg.label}-over-${cfg.label.toLowerCase()} comparison across every BDM, based on the two most recent ${cfg.label.toLowerCase()}s in the meeting log.</p></div>
+    <div class="grid kpi">
+      ${kpiCard(totalCur, esc(cur)+" Total")}
+      ${kpiCard(totalPrev, esc(prev)+" Total")}
+      ${kpiCard(pctChange===null?"–":(pctChange>=0?"+":"")+fmt(pctChange,1)+"%", "Change")}
+      ${kpiCard(best? esc(best.name):"–", "Best This "+cfg.label, best? best.cur+" meetings":"")}
+    </div>
+    <div class="banner ok" style="border-left:4px solid var(--orange);">
+      📈 <b>${esc(mostImproved? mostImproved.name:"–")}</b> improved the most (${mostImproved? (mostImproved.delta>=0?'+':'')+mostImproved.delta:'–'} meetings) ·
+      📉 <b>${esc(biggestDrop? biggestDrop.name:"–")}</b> dropped the most (${biggestDrop? biggestDrop.delta:'–'} meetings) vs ${esc(prev)}.
+    </div>
+    <div class="grid cols2">
+      <div class="card"><div class="section-title">BDM comparison — ${esc(cur)} vs ${esc(prev)}</div>${chartCanvas("mtCmpBar_"+gran)}</div>
+      <div class="card"><div class="section-title">Who's best this ${cfg.label.toLowerCase()}?</div>${chartCanvas("mtCmpPie_"+gran)}</div>
+    </div>
+    <div class="section-title">Full comparison table</div>
+    <div class="card" style="overflow-x:auto;"><table class="dt"><thead><tr><th>#</th><th>BDM</th><th>${esc(prev)}</th><th>${esc(cur)}</th><th>Change</th></tr></thead>
+    <tbody>${stats.map((s,i)=>`<tr class="${i===0?'rank1':''}"><td>${i+1}</td><td>${esc(s.name)} ${i===0?'<span class="badge green blink-green">BEST</span>':''}</td><td>${s.prev}</td><td>${s.cur}</td><td style="color:${s.delta>0?'#0f8a3e':(s.delta<0?'#c62f1c':'#6b7690')};font-weight:700;">${s.delta>0?'+':''}${s.delta}</td></tr>`).join("")}</tbody></table></div>
+  `;
+  drawChart("mtCmpBar_"+gran, { type:"bar", data:{ labels:stats.map(s=>s.name), datasets:[
+    { label:prev, data:stats.map(s=>s.prev), backgroundColor:"#8ea0c9" },
+    { label:cur, data:stats.map(s=>s.cur), backgroundColor:"#2bb6e8" },
+  ]}, options:{ responsive:true, maintainAspectRatio:false } });
+  drawChart("mtCmpPie_"+gran, { type:"pie", data:{ labels:stats.map(s=>s.name), datasets:[{ data:stats.map(s=>s.cur), backgroundColor:stats.map((s,i)=>PALETTE[i%PALETTE.length]) }] }, options:{ responsive:true, maintainAspectRatio:false } });
+}
+function renderMTCompareMonth(){ renderMTCompare("month"); }
+function renderMTCompareQuarter(){ renderMTCompare("quarter"); }
+function renderMTCompareYear(){ renderMTCompare("year"); }
+
+/* ---- MEETING LOG (searchable raw table) ---- */
+function renderMTLog(){
+  const bdmNames = [...new Set(MRECORDS.map(r=>r.bdm))].sort();
+  document.getElementById("content").innerHTML = `
+    <div class="hero"><h2>📋 Meeting Log</h2><p>Every meeting row, searchable and filterable — MOM/Group Update columns are intentionally left out.</p></div>
+    <div class="filters">
+      <input type="text" id="mtLogSearch" placeholder="Search society, BDM, area…" style="padding:8px 12px;border-radius:8px;border:1px solid var(--line);width:280px;">
+      <label class="pill">BDM <select id="mtLogBdmSel"><option>All</option>${bdmNames.map(b=>`<option>${esc(b)}</option>`).join("")}</select></label>
+      <label class="pill">Type <select id="mtLogTypeSel"><option>All</option><option>Fresh</option><option>Followup</option><option>Rescheduled</option></select></label>
+    </div>
+    <div class="card"><table class="dt" id="mtLogTable"></table></div>
+  `;
+  const render = ()=>{
+    const q = document.getElementById("mtLogSearch").value.toLowerCase();
+    const bdm = document.getElementById("mtLogBdmSel").value;
+    const type = document.getElementById("mtLogTypeSel").value;
+    let f = MRECORDS.slice().sort((a,b)=>(b.date?b.date.getTime():0)-(a.date?a.date.getTime():0));
+    if(bdm!=="All") f = f.filter(r=>r.bdm===bdm);
+    if(type!=="All") f = f.filter(r=>r.meetingType===type);
+    if(q) f = f.filter(r=>(r.society+r.bdm+r.location).toLowerCase().includes(q));
+    f = f.slice(0,200);
+    document.getElementById("mtLogTable").innerHTML = `<thead><tr><th>Date</th><th>BDM</th><th>Society</th><th>Area</th><th>Type</th><th>Capacity</th></tr></thead>
+      <tbody>${f.map(r=>`<tr class="mtlogrow" data-id="${r.id}" style="cursor:pointer;"><td>${esc(r.dateText)}</td><td>${esc(r.bdm)}</td><td>${esc(r.society)}</td><td>${esc(r.location||'—')}</td><td>${esc(r.meetingType)}</td><td>${r.capacity!==null?fmt(r.capacity,1):'—'}</td></tr>`).join("")}</tbody>`;
+    document.querySelectorAll(".mtlogrow").forEach(tr=>tr.addEventListener("click", ()=>{
+      const r = MRECORDS.find(x=>String(x.id)===tr.dataset.id);
+      if(r) openMeetingModal(r);
+    }));
+  };
+  document.getElementById("mtLogSearch").addEventListener("input", render);
+  document.getElementById("mtLogBdmSel").addEventListener("change", render);
+  document.getElementById("mtLogTypeSel").addEventListener("change", render);
+  render();
+}
+
+/* ============================= THANE LEADS: RENDERERS ============================= */
+let THRECORDS = [];
+function thAgg(rows){
+  const totalLeads = sum(rows, r=>r.totalLeads);
+  const scheduled = sum(rows, r=>r.scheduled);
+  const done = sum(rows, r=>r.done);
+  const notDone = Math.max(scheduled-done,0);
+  const capacity = sum(rows, r=>r.capacity);
+  const conversion = totalLeads ? (done/totalLeads*100) : null;
+  return { totalLeads, scheduled, done, notDone, capacity, conversion, count: rows.length };
+}
+function thStatsBy(keyFn){
+  const grouped = groupBy(THRECORDS, keyFn);
+  return [...grouped.entries()].map(([k,v])=>({ key:k, ...thAgg(v), rows:v }));
+}
+function openThaneDetailModal(r){
+  const root = document.getElementById("modalRoot");
+  const fields = [
+    ["BDM", r.bdm], ["Pincode", r.pincode], ["Region", r.region],
+    ["Total Leads", fmt(r.totalLeads,0)], ["Scheduled", fmt(r.scheduled,0)], ["Done", fmt(r.done,0)],
+    ["Not Done Yet", fmt(r.notDone,0)+" (Scheduled − Done)"],
+    ["Conversion %", r.conversion===null?"—":fmt(r.conversion,1)+"%"],
+    ["Total Capacity", fmt(r.capacity,1)+" kWp"],
+  ];
+  root.innerHTML = `<div class="modal-bg" id="thmodalBg"><div class="modal">
+    <span class="closebtn" id="thmodalClose">×</span>
+    <h3>📍 ${esc(r.pincode)} — ${esc(r.bdm)}</h3>
+    <div class="detail-grid">${fields.map(([k,v])=>`<div class="k">${k}</div><div class="v">${esc(v??'—')}</div>`).join("")}</div>
+  </div></div>`;
+  document.getElementById("thmodalClose").addEventListener("click", ()=>root.innerHTML="");
+  document.getElementById("thmodalBg").addEventListener("click", (e)=>{ if(e.target.id==="thmodalBg") root.innerHTML=""; });
+}
+function openThaneDrillModal(title, rows){
+  const root = document.getElementById("modalRoot");
+  const sorted = (rows||[]).slice().sort((a,b)=>(b.totalLeads||0)-(a.totalLeads||0));
+  const trs = sorted.slice(0,150).map(r=>`<tr class="thdrillrow" data-id="${r.id}" data-bdm="${esc(r.bdm)}" data-pin="${esc(r.pincode)}" style="cursor:pointer;"><td>${esc(r.bdm)}</td><td>${esc(r.pincode)}</td><td>${esc(r.region)}</td><td>${fmt(r.totalLeads,0)}</td><td>${fmt(r.done,0)}</td><td>${fmt(r.capacity,1)}</td></tr>`).join("");
+  root.innerHTML = `<div class="modal-bg" id="thdrillBg"><div class="modal">
+    <span class="closebtn" id="thdrillClose">×</span>
+    <h3>${esc(title)} <span class="tag">${rows.length} row${rows.length===1?'':'s'}</span></h3>
+    <table class="dt"><thead><tr><th>BDM</th><th>Pincode</th><th>Region</th><th>Total Leads</th><th>Done</th><th>Capacity</th></tr></thead>
+    <tbody>${trs||'<tr><td colspan=6 style="padding:16px;color:#9aa4bd;">No rows in this segment</td></tr>'}</tbody></table>
+  </div></div>`;
+  document.getElementById("thdrillClose").addEventListener("click", ()=>root.innerHTML="");
+  document.getElementById("thdrillBg").addEventListener("click", (e)=>{ if(e.target.id==="thdrillBg") root.innerHTML=""; });
+  document.querySelectorAll(".thdrillrow").forEach(tr=>tr.addEventListener("click", ()=>{
+    const r = THRECORDS.find(x=>String(x.id)===tr.dataset.id && x.bdm===tr.dataset.bdm && x.pincode===tr.dataset.pin);
+    if(r) openThaneDetailModal(r);
+  }));
+}
+function drillOnClickT(listOrLabels, getter){
+  return (evt, elements)=>{
+    if(!elements || !elements.length) return;
+    const idx = elements[0].index;
+    if(getter){ const label = listOrLabels[idx]; openThaneDrillModal(label, getter(label, idx) || []); }
+    else { const entry = listOrLabels[idx]; if(entry) openThaneDrillModal(entry.key, entry.rows); }
+  };
+}
+function thRankedRows(stats, keyLabel, opts={}){
+  const sorted = stats.slice().sort((a,b)=>(opts.sortFn? opts.sortFn(b)-opts.sortFn(a) : b.totalLeads-a.totalLeads));
+  const rows = sorted.map((s,i)=>{
+    const isTop=i===0, isLast=i===sorted.length-1 && sorted.length>1;
+    const badge = isTop? '<span class="badge green blink-green">TOP</span>' : (isLast? '<span class="badge red blink-red">LOWEST</span>' : '');
+    return `<tr class="${isTop?'rank1':(isLast?'ranklast':'')}" data-key="${esc(s.key)}" style="cursor:pointer;"><td>${i+1}</td><td>${esc(s.key)} ${badge}</td><td>${fmt(s.totalLeads,0)}</td><td>${fmt(s.scheduled,0)}</td><td>${fmt(s.done,0)}</td><td>${fmt(s.notDone,0)}</td><td>${s.conversion===null?'–':fmt(s.conversion,1)+'%'}</td><td>${fmt(s.capacity,1)}</td></tr>`;
+  }).join("");
+  return { sorted, html: `<table class="dt"><thead><tr><th>#</th><th>${keyLabel}</th><th>Total Leads</th><th>Scheduled</th><th>Done</th><th>Not Done</th><th>Conversion %</th><th>Capacity (kWp)</th></tr></thead><tbody>${rows||'<tr><td colspan=8 style="color:#9aa4bd;padding:16px;">No data yet</td></tr>'}</tbody></table>` };
+}
+function wireThRankedClicks(tableId, sorted){
+  document.querySelectorAll(`#${tableId} tbody tr`).forEach(tr=>tr.addEventListener("click", ()=>{
+    const entry = sorted.find(s=>s.key===tr.dataset.key);
+    if(entry) openThaneDrillModal(entry.key, entry.rows);
+  }));
+}
+
+/* ---- OVERVIEW ---- */
+function renderTHOverview(){
+  const all = THRECORDS;
+  const overall = thAgg(all);
+  const regionStats = thStatsBy(r=>r.region).sort((a,b)=>b.totalLeads-a.totalLeads);
+  const bdmStats = thStatsBy(r=>r.bdm).sort((a,b)=>b.totalLeads-a.totalLeads);
+  const pinStats = thStatsBy(r=>r.pincode).sort((a,b)=>b.totalLeads-a.totalLeads);
+  const topRegion = regionStats[0], topBDM = bdmStats[0], topPincode = pinStats[0];
+  document.getElementById("content").innerHTML = `
+    <div class="hero">
+      <h2>📍 Thane Leads — Lifetime Overview</h2>
+      <p>Every lead Solarsquare has worked in Thane, live from the "BDM-Pincode Detail" tab — pincode-wise, BDM-wise and region-wise, all derived from the same rows so it always matches the sheet's own summary tabs.</p>
+    </div>
+    <div class="grid kpi">
+      ${kpiCard(fmt(overall.totalLeads,0), "Total Leads (Lifetime)")}
+      ${kpiCard(fmt(overall.scheduled,0), "Scheduled")}
+      ${kpiCard(fmt(overall.done,0), "Done")}
+      ${kpiCard(fmt(overall.notDone,0), "Not Done Yet", "Scheduled − Done")}
+      ${kpiCard(overall.conversion===null?"–":fmt(overall.conversion,1)+"%", "Conversion", "Done ÷ Total Leads")}
+      ${kpiCard(fmt(overall.capacity,1)+" kWp", "Total Capacity")}
+    </div>
+    <div class="grid kpi">
+      ${kpiCard(topRegion? esc(topRegion.key):"–", "🏆 Top Region", topRegion? fmt(topRegion.totalLeads,0)+" leads":"")}
+      ${kpiCard(topBDM? esc(topBDM.key):"–", "🏆 Top BDM", topBDM? fmt(topBDM.totalLeads,0)+" leads":"")}
+      ${kpiCard(topPincode? esc(topPincode.key):"–", "🏆 Max Contributing Pincode", topPincode? fmt(topPincode.totalLeads,0)+" leads":"")}
+    </div>
+    <div class="grid cols2">
+      <div class="card"><div class="section-title">Leads by Region</div>${chartCanvas("thRegionBar")}</div>
+      <div class="card"><div class="section-title">Share of leads by BDM</div>${chartCanvas("thBdmPie")}</div>
+    </div>
+    <div class="section-title">Region-wise breakdown <span class="tag">tap any row for the underlying pincodes</span></div>
+    <div class="card" id="thOverviewRegionCard" style="overflow-x:auto;"></div>
+  `;
+  const t = thRankedRows(regionStats, "Region");
+  document.getElementById("thOverviewRegionCard").innerHTML = t.html.replace('<table class="dt">','<table class="dt" id="thOverviewRegionTable">');
+  wireThRankedClicks("thOverviewRegionTable", t.sorted);
+  const regionClick = regionStats.map(s=>({key:s.key, rows:s.rows}));
+  drawChart("thRegionBar", { type:"bar", data:{ labels:regionStats.map(s=>s.key), datasets:[{ label:"Total Leads", data:regionStats.map(s=>s.totalLeads), backgroundColor:regionStats.map((s,i)=>PALETTE[i%PALETTE.length]) }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, onClick:drillOnClickT(regionClick) } });
+  const bdmClick = bdmStats.map(s=>({key:s.key, rows:s.rows}));
+  drawChart("thBdmPie", { type:"doughnut", data:{ labels:bdmStats.map(s=>s.key), datasets:[{ data:bdmStats.map(s=>s.totalLeads), backgroundColor:bdmStats.map((s,i)=>PALETTE[i%PALETTE.length]) }] }, options:{ responsive:true, maintainAspectRatio:false, onClick:drillOnClickT(bdmClick) } });
+}
+
+/* ---- REGION-WISE ---- */
+function renderTHRegion(){
+  const regionStats = thStatsBy(r=>r.region).sort((a,b)=>b.totalLeads-a.totalLeads);
+  document.getElementById("content").innerHTML = `
+    <div class="hero"><h2>🗺️ Region-wise Leads</h2><p>Every Thane region, ranked by total leads — tap a row or bar to see every BDM×Pincode row behind it.</p></div>
+    <div class="grid kpi">${kpiCard(regionStats[0]? esc(regionStats[0].key):"–","Top Region", regionStats[0]? fmt(regionStats[0].totalLeads,0)+" leads":"")}${kpiCard(regionStats.length,"Distinct Regions")}</div>
+    <div class="card">${chartCanvas("thRegionBar2")}</div>
+    <div class="card" id="thRegionTableCard" style="margin-top:14px;overflow-x:auto;"></div>
+  `;
+  const t = thRankedRows(regionStats, "Region");
+  document.getElementById("thRegionTableCard").innerHTML = t.html.replace('<table class="dt">','<table class="dt" id="thRegionTable">');
+  wireThRankedClicks("thRegionTable", t.sorted);
+  const click = regionStats.map(s=>({key:s.key, rows:s.rows}));
+  drawChart("thRegionBar2", { type:"bar", data:{ labels:regionStats.map(s=>s.key), datasets:[{ label:"Total Leads", data:regionStats.map(s=>s.totalLeads), backgroundColor:"#2bb6e8" }] }, options:{ indexAxis:"y", responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, onClick:drillOnClickT(click) } });
+}
+
+/* ---- BDM LEADERBOARD ---- */
+function renderTHBDM(){
+  const bdmStats = thStatsBy(r=>r.bdm).sort((a,b)=>b.totalLeads-a.totalLeads);
+  document.getElementById("content").innerHTML = `
+    <div class="hero"><h2>👤 BDM Leaderboard — Thane Leads</h2><p>Total leads, scheduled, done, not-done and conversion for every BDM working Thane pincodes. Tap a row or bar for the underlying pincode rows.</p></div>
+    <div class="grid kpi">${kpiCard(bdmStats[0]? esc(bdmStats[0].key):"–","Top BDM", bdmStats[0]? fmt(bdmStats[0].totalLeads,0)+" leads":"")}${kpiCard(bdmStats.length,"Active BDMs")}</div>
+    <div class="card">${chartCanvas("thBdmBar")}</div>
+    <div class="card" id="thBdmTableCard" style="margin-top:14px;overflow-x:auto;"></div>
+  `;
+  const t = thRankedRows(bdmStats, "BDM");
+  document.getElementById("thBdmTableCard").innerHTML = t.html.replace('<table class="dt">','<table class="dt" id="thBdmTable">');
+  wireThRankedClicks("thBdmTable", t.sorted);
+  const click = bdmStats.map(s=>({key:s.key, rows:s.rows}));
+  drawChart("thBdmBar", { type:"bar", data:{ labels:bdmStats.map(s=>s.key), datasets:[{ label:"Total Leads", data:bdmStats.map(s=>s.totalLeads), backgroundColor:bdmStats.map((s,i)=>PALETTE[i%PALETTE.length]) }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, onClick:drillOnClickT(click) } });
+}
+
+/* ---- PINCODE LEADERBOARD ---- */
+function renderTHPincode(){
+  const bdmNames = [...new Set(THRECORDS.map(r=>r.bdm))].sort();
+  const regionNames = [...new Set(THRECORDS.map(r=>r.region))].sort();
+  document.getElementById("content").innerHTML = `
+    <div class="hero"><h2>📮 Pincode Leaderboard</h2><p>Every Thane pincode ranked by total leads — filter by BDM or region, or search directly.</p></div>
+    <div class="filters searchbar">
+      <input type="text" id="thPinSearch" placeholder="Search pincode…" style="width:220px;">
+      <label class="pill">BDM <select id="thPinBdmSel"><option>All</option>${bdmNames.map(b=>`<option>${esc(b)}</option>`).join("")}</select></label>
+      <label class="pill">Region <select id="thPinRegionSel"><option>All</option>${regionNames.map(r=>`<option>${esc(r)}</option>`).join("")}</select></label>
+    </div>
+    <div class="card">${chartCanvas("thPinBar")}</div>
+    <div class="card" id="thPinTableCard" style="margin-top:14px;overflow-x:auto;"></div>
+  `;
+  const fill = ()=>{
+    const q = document.getElementById("thPinSearch").value.trim();
+    const bdm = document.getElementById("thPinBdmSel").value;
+    const region = document.getElementById("thPinRegionSel").value;
+    let rows = THRECORDS;
+    if(bdm!=="All") rows = rows.filter(r=>r.bdm===bdm);
+    if(region!=="All") rows = rows.filter(r=>r.region===region);
+    if(q) rows = rows.filter(r=>r.pincode.includes(q));
+    const stats = [...groupBy(rows, r=>r.pincode).entries()].map(([k,v])=>({key:k, ...thAgg(v), rows:v})).sort((a,b)=>b.totalLeads-a.totalLeads);
+    const t = thRankedRows(stats, "Pincode");
+    document.getElementById("thPinTableCard").innerHTML = t.html.replace('<table class="dt">','<table class="dt" id="thPinTable">');
+    wireThRankedClicks("thPinTable", t.sorted);
+    const top20 = stats.slice(0,20);
+    const click = top20.map(s=>({key:s.key, rows:s.rows}));
+    drawChart("thPinBar", { type:"bar", data:{ labels:top20.map(s=>s.key), datasets:[{ label:"Total Leads", data:top20.map(s=>s.totalLeads), backgroundColor:"#8fe0f7" }] }, options:{ indexAxis:"y", responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, onClick:drillOnClickT(click) } });
+  };
+  document.getElementById("thPinSearch").addEventListener("input", fill);
+  document.getElementById("thPinBdmSel").addEventListener("change", fill);
+  document.getElementById("thPinRegionSel").addEventListener("change", fill);
+  fill();
+}
+
+/* ---- MAX CONTRIBUTING PINCODE (dedicated spotlight) ---- */
+function renderTHMaxPincode(){
+  const bdmNames = [...new Set(THRECORDS.map(r=>r.bdm))].sort();
+  const regionNames = [...new Set(THRECORDS.map(r=>r.region))].sort();
+  document.getElementById("content").innerHTML = `
+    <div class="hero"><h2>🥇 Max Contributing Pincode</h2><p>Which pincode has contributed the most leads — overall, or filtered to a single BDM or region.</p></div>
+    <div class="filters">
+      <label class="pill">BDM <select id="thMaxBdmSel"><option>All</option>${bdmNames.map(b=>`<option>${esc(b)}</option>`).join("")}</select></label>
+      <label class="pill">Region <select id="thMaxRegionSel"><option>All</option>${regionNames.map(r=>`<option>${esc(r)}</option>`).join("")}</select></label>
+    </div>
+    <div id="thMaxBody"></div>
+  `;
+  const fill = ()=>{
+    const bdm = document.getElementById("thMaxBdmSel").value;
+    const region = document.getElementById("thMaxRegionSel").value;
+    let rows = THRECORDS;
+    if(bdm!=="All") rows = rows.filter(r=>r.bdm===bdm);
+    if(region!=="All") rows = rows.filter(r=>r.region===region);
+    const stats = [...groupBy(rows, r=>r.pincode).entries()].map(([k,v])=>({key:k, ...thAgg(v), rows:v})).sort((a,b)=>b.totalLeads-a.totalLeads).slice(0,30);
+    document.getElementById("thMaxBody").innerHTML = `
+      <div class="grid kpi">${kpiCard(stats[0]? esc(stats[0].key):"–","Max Contributing Pincode", stats[0]? stats[0].totalLeads+" leads":"")}${kpiCard(stats.length,"Distinct Pincodes")}${kpiCard(fmt(sum(rows,r=>r.totalLeads),0),"Total Leads (filtered)")}</div>
+      <div class="card">${chartCanvas("thMaxBar")}</div>
+      <div class="card" style="margin-top:14px;overflow-x:auto;"><table class="dt"><thead><tr><th>#</th><th>Pincode</th><th>Total Leads</th><th>Done</th><th>Capacity</th></tr></thead>
+      <tbody>${stats.map((s,i)=>`<tr class="${i===0?'rank1':''}"><td>${i+1}</td><td>${esc(s.key)} ${i===0?'<span class="badge green blink-green">MAX</span>':''}</td><td>${fmt(s.totalLeads,0)}</td><td>${fmt(s.done,0)}</td><td>${fmt(s.capacity,1)}</td></tr>`).join("")}</tbody></table></div>
+    `;
+    const click = stats.map(s=>({key:s.key, rows:s.rows}));
+    drawChart("thMaxBar", { type:"bar", data:{ labels:stats.map(s=>s.key), datasets:[{ label:"Total Leads", data:stats.map(s=>s.totalLeads), backgroundColor:"#f5a623" }] }, options:{ indexAxis:"y", responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, onClick:drillOnClickT(click) } });
+  };
+  document.getElementById("thMaxBdmSel").addEventListener("change", fill);
+  document.getElementById("thMaxRegionSel").addEventListener("change", fill);
+  fill();
+}
+
+/* ---- CAPACITY LEADERBOARD (BDM / Pincode / Region toggle) ---- */
+function renderTHCapacity(){
+  document.getElementById("content").innerHTML = `
+    <div class="hero"><h2>⚡ Capacity Leaderboard</h2><p>Total capacity (kWp) contributed, sliced by BDM, Pincode or Region.</p></div>
+    <div class="filters"><label class="pill">Slice by <select id="thCapSlice"><option value="bdm">BDM</option><option value="pincode">Pincode</option><option value="region">Region</option></select></label></div>
+    <div class="card">${chartCanvas("thCapBar")}</div>
+    <div class="card" id="thCapTableCard" style="margin-top:14px;overflow-x:auto;"></div>
+  `;
+  const fill = (slice)=>{
+    const keyFn = slice==="bdm" ? (r=>r.bdm) : slice==="pincode" ? (r=>r.pincode) : (r=>r.region);
+    const stats = [...groupBy(THRECORDS, keyFn).entries()].map(([k,v])=>({key:k, ...thAgg(v), rows:v})).sort((a,b)=>b.capacity-a.capacity);
+    const label = slice==="bdm"?"BDM":slice==="pincode"?"Pincode":"Region";
+    const top20 = stats.slice(0,20);
+    document.getElementById("thCapTableCard").innerHTML = `<table class="dt" id="thCapTable"><thead><tr><th>#</th><th>${label}</th><th>Total Capacity (kWp)</th><th>Total Leads</th><th>Done</th></tr></thead>
+      <tbody>${stats.map((s,i)=>{
+        const isTop=i===0, isLast=i===stats.length-1 && stats.length>1;
+        const badge = isTop? '<span class="badge green blink-green">TOP</span>' : (isLast? '<span class="badge red blink-red">LOWEST</span>' : '');
+        return `<tr class="${isTop?'rank1':(isLast?'ranklast':'')}" data-key="${esc(s.key)}" style="cursor:pointer;"><td>${i+1}</td><td>${esc(s.key)} ${badge}</td><td>${fmt(s.capacity,1)}</td><td>${fmt(s.totalLeads,0)}</td><td>${fmt(s.done,0)}</td></tr>`;
+      }).join("")}</tbody></table>`;
+    wireThRankedClicks("thCapTable", stats);
+    const click = top20.map(s=>({key:s.key, rows:s.rows}));
+    drawChart("thCapBar", { type:"bar", data:{ labels:top20.map(s=>s.key), datasets:[{ label:"Capacity (kWp)", data:top20.map(s=>s.capacity), backgroundColor:"#1fae5b" }] }, options:{ indexAxis:"y", responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, onClick:drillOnClickT(click) } });
+  };
+  document.getElementById("thCapSlice").addEventListener("change", e=>fill(e.target.value));
+  fill("bdm");
+}
+
+/* ---- SEARCHABLE BDM×PINCODE LOG ---- */
+function renderTHDetail(){
+  const bdmNames = [...new Set(THRECORDS.map(r=>r.bdm))].sort();
+  const regionNames = [...new Set(THRECORDS.map(r=>r.region))].sort();
+  document.getElementById("content").innerHTML = `
+    <div class="hero"><h2>📋 BDM × Pincode Detail Log</h2><p>Every row from the "BDM-Pincode Detail" tab, searchable and filterable — tap any row for its full reference data.</p></div>
+    <div class="filters">
+      <input type="text" id="thLogSearch" placeholder="Search BDM or pincode…" style="padding:8px 12px;border-radius:8px;border:1px solid var(--line);width:280px;">
+      <label class="pill">BDM <select id="thLogBdmSel"><option>All</option>${bdmNames.map(b=>`<option>${esc(b)}</option>`).join("")}</select></label>
+      <label class="pill">Region <select id="thLogRegionSel"><option>All</option>${regionNames.map(r=>`<option>${esc(r)}</option>`).join("")}</select></label>
+    </div>
+    <div class="card"><table class="dt" id="thLogTable"></table></div>
+  `;
+  const render = ()=>{
+    const q = document.getElementById("thLogSearch").value.toLowerCase();
+    const bdm = document.getElementById("thLogBdmSel").value;
+    const region = document.getElementById("thLogRegionSel").value;
+    let f = THRECORDS.slice().sort((a,b)=>b.totalLeads-a.totalLeads);
+    if(bdm!=="All") f = f.filter(r=>r.bdm===bdm);
+    if(region!=="All") f = f.filter(r=>r.region===region);
+    if(q) f = f.filter(r=>(r.bdm+" "+r.pincode+" "+r.region).toLowerCase().includes(q));
+    f = f.slice(0,200);
+    document.getElementById("thLogTable").innerHTML = `<thead><tr><th>BDM</th><th>Pincode</th><th>Region</th><th>Total Leads</th><th>Scheduled</th><th>Done</th><th>Conversion %</th><th>Capacity</th></tr></thead>
+      <tbody>${f.map(r=>`<tr class="thlogrow" data-id="${r.id}" data-bdm="${esc(r.bdm)}" data-pin="${esc(r.pincode)}" style="cursor:pointer;"><td>${esc(r.bdm)}</td><td>${esc(r.pincode)}</td><td>${esc(r.region)}</td><td>${fmt(r.totalLeads,0)}</td><td>${fmt(r.scheduled,0)}</td><td>${fmt(r.done,0)}</td><td>${r.conversion===null?'–':fmt(r.conversion,1)+'%'}</td><td>${fmt(r.capacity,1)}</td></tr>`).join("")}</tbody>`;
+    document.querySelectorAll(".thlogrow").forEach(tr=>tr.addEventListener("click", ()=>{
+      const r = THRECORDS.find(x=>String(x.id)===tr.dataset.id && x.bdm===tr.dataset.bdm && x.pincode===tr.dataset.pin);
+      if(r) openThaneDetailModal(r);
+    }));
+  };
+  document.getElementById("thLogSearch").addEventListener("input", render);
+  document.getElementById("thLogBdmSel").addEventListener("change", render);
+  document.getElementById("thLogRegionSel").addEventListener("change", render);
+  render();
+}
+
+function openProjectModal(r){
+  const root = document.getElementById("modalRoot");
+  const fields = [
+    ["HOTO Date", r.timestamp], ["Onboarding Month", r.month], ["Society Name", r.projectName],
+    ["Project Type", r.projectType], ["City", r.city], ["Cluster", r.cluster], ["Pincode", r.pincode||"—"],
+    ["BDM", r.bdm], ["Closure Stage", r.closureStage], ["PO Signed Date", r.poDate],
+    ["DC Capacity", fmt(r.dcCapacity,2)+" kWp"], ["AC Capacity", fmt(r.acCapacity,2)+" kW"],
+    ["Floors Above Ground", r.floorsAbove], ["Floors Below Ground", r.floorsBelow],
+    ["Structure Height", r.height||"—"], ["MMS Method", r.mmsMethod||"—"], ["MMS Category", r.mmsCategory],
+    ["Module Tech", r.moduleTech], ["DCR Status", r.dcrStatus], ["Inverter Type", r.inverterType],
+    ["Discom", r.discom], ["Good Zero", r.goodZero], ["Meter Merging", r.meterMerge],
+    ["Payment Type", r.paymentType], ["Site Address", r.siteAddress||"—"],
+  ];
+  root.innerHTML = `<div class="modal-bg" id="modalBg"><div class="modal">
+    <span class="closebtn" id="modalClose">×</span>
+    <h3>${esc(r.projectName)}</h3>
+    <div class="detail-grid">${fields.map(([k,v])=>`<div class="k">${k}</div><div class="v">${esc(v??'—')}</div>`).join("")}</div>
+    ${r.lat && r.lng ? `
+      <div class="section-title" style="margin:16px 0 8px;">Location</div>
+      <iframe src="https://www.google.com/maps?q=${r.lat},${r.lng}&z=16&output=embed" style="width:100%;height:220px;border:0;border-radius:10px;" loading="lazy"></iframe>
+      <p style="margin:8px 0 0;"><a href="https://www.google.com/maps?q=${r.lat},${r.lng}" target="_blank" rel="noopener" style="color:var(--navy);font-weight:700;font-size:12.5px;">Open in Google Maps →</a></p>
+    ` : (r.gmap? `<p style="margin-top:14px;font-size:12px;color:var(--muted);">Map link on file: ${esc(r.gmap)} (open manually — not auto-followed for safety)</p>`:"")}
+    ${r.poAttachment? `<p style="font-size:12px;color:var(--muted);">PO attachment on file (Drive link in sheet)</p>`:""}
+  </div></div>`;
+  document.getElementById("modalClose").addEventListener("click", ()=>root.innerHTML="");
+  document.getElementById("modalBg").addEventListener("click", (e)=>{ if(e.target.id==="modalBg") root.innerHTML=""; });
+}
+
+/* Tap-to-drill-down: clicking any bar/pie/doughnut segment opens this modal listing the
+   underlying project records for that segment, so you never have to take a chart's word for it. */
+function openDrillModal(title, rows){
+  const root = document.getElementById("modalRoot");
+  const sorted = (rows||[]).slice().sort((a,b)=>(b.dcCapacity||0)-(a.dcCapacity||0));
+  const trs = sorted.slice(0,150).map(r=>`<tr class="drillrow" data-id="${r.id}" style="cursor:pointer;"><td>${esc(r.projectName)}</td><td>${esc(r.cluster)}</td><td>${esc(r.bdm)}</td><td>${fmt(r.dcCapacity,2)}</td><td>${esc(r.pincode||'—')}</td></tr>`).join("");
+  root.innerHTML = `<div class="modal-bg" id="drillBg"><div class="modal">
+    <span class="closebtn" id="drillClose">×</span>
+    <h3>${esc(title)} <span class="tag">${rows.length} project${rows.length===1?'':'s'}</span></h3>
+    <table class="dt"><thead><tr><th>Society</th><th>Cluster</th><th>BDM</th><th>DC (kWp)</th><th>Pincode</th></tr></thead>
+    <tbody>${trs||'<tr><td colspan=5 style="padding:16px;color:#9aa4bd;">No projects in this segment</td></tr>'}</tbody></table>
+  </div></div>`;
+  document.getElementById("drillClose").addEventListener("click", ()=>root.innerHTML="");
+  document.getElementById("drillBg").addEventListener("click", (e)=>{ if(e.target.id==="drillBg") root.innerHTML=""; });
+  document.querySelectorAll(".drillrow").forEach(tr=>tr.addEventListener("click", ()=>{
+    const r = RECORDS.find(x=>String(x.id)===tr.dataset.id);
+    if(r) openProjectModal(r);
+  }));
+}
+/* Builds a Chart.js options.onClick handler. Two forms:
+     drillOnClick(list)                — list is leaderboardRows()-style: [{key, rows}, ...]
+     drillOnClick(labelsArray, getter)  — getter(label, index) returns the rows for that label */
+function drillOnClick(listOrLabels, getter){
+  return (evt, elements)=>{
+    if(!elements || !elements.length) return;
+    const idx = elements[0].index;
+    if(getter){
+      const label = listOrLabels[idx];
+      openDrillModal(label, getter(label, idx) || []);
+    } else {
+      const entry = listOrLabels[idx];
+      if(entry) openDrillModal(entry.key, entry.rows);
+    }
+  };
+}
+
+/* ============================= GLOBAL INSTANT SEARCH ============================= */
+/* Type a pincode, society name, BDM, cluster, discom, module tech, etc. — matches update as
+   you type, no page navigation needed. Type a pincode and every project in that area shows up
+   immediately with a one-line summary (count, cluster, total capacity). No external AI/API used. */
+function initGlobalSearch(){
+  const input = document.getElementById("globalSearch");
+  const panel = document.getElementById("gsearchResults");
+  if(!input || !panel) return;
+  const run = ()=>{
+    const q = input.value.trim().toLowerCase();
+    if(!q){ panel.style.display = "none"; panel.innerHTML = ""; return; }
+    const matches = RECORDS.filter(r=>{
+      const hay = [r.projectName, r.pincode, r.bdm, r.cluster, r.city, r.discom, r.moduleTech, r.dcrStatus, r.mmsCategory, r.inverterType, r.paymentType, r.meterMerge, r.goodZero, r.closureStage, r.siteAddress].filter(Boolean).join(" ").toLowerCase();
+      return hay.includes(q);
+    });
+    const meetingMatches = MRECORDS.filter(r=>{
+      const hay = [r.society, r.bdm, r.location, r.meetingType, r.month, r.remark].filter(Boolean).join(" ").toLowerCase();
+      return hay.includes(q);
+    });
+    const thaneMatches = THRECORDS.filter(r=>{
+      const hay = [r.bdm, r.pincode, r.region].filter(Boolean).join(" ").toLowerCase();
+      return hay.includes(q);
+    });
+    let summary = "";
+    if(/^\d{3,6}$/.test(q)){
+      const pinMatches = matches.filter(r=>r.pincode && r.pincode.includes(q));
+      if(pinMatches.length){
+        const cap = sum(pinMatches, r=>r.dcCapacity);
+        const cluster = pinMatches[0].cluster;
+        summary = `<div class="gs-summary">📍 <b>${pinMatches.length}</b> project${pinMatches.length===1?'':'s'} matching pincode "<b>${esc(q)}</b>" — <b>${esc(cluster)}</b> · ${fmt(cap,0)} kWp total</div>`;
+      }
+    }
+    if(meetingMatches.length){
+      summary += `<div class="gs-summary">🗓️ <b>${meetingMatches.length}</b> meeting${meetingMatches.length===1?'':'s'} match "<b>${esc(q)}</b>" too — see below</div>`;
+    }
+    if(thaneMatches.length){
+      summary += `<div class="gs-summary">📍 <b>${thaneMatches.length}</b> Thane lead row${thaneMatches.length===1?'':'s'} match "<b>${esc(q)}</b>" too — see below</div>`;
+    }
+    const rows = matches.slice(0,20).map(r=>`
+      <div class="gs-row" data-kind="install" data-id="${r.id}">
+        <div class="gs-row-main">🏗️ ${esc(r.projectName)}</div>
+        <div class="gs-row-sub">${esc(r.cluster)} · ${esc(r.bdm)} · pincode ${esc(r.pincode||'—')} · ${fmt(r.dcCapacity,1)} kWp</div>
+      </div>`).join("");
+    const mrows = meetingMatches.slice(0,15).map(r=>`
+      <div class="gs-row" data-kind="meeting" data-id="${r.id}">
+        <div class="gs-row-main">🗓️ ${esc(r.society)}</div>
+        <div class="gs-row-sub">${esc(r.bdm)} · ${esc(r.meetingType)} · ${esc(r.location||'—')} · ${esc(r.dateText)}</div>
+      </div>`).join("");
+    const trows = thaneMatches.slice(0,15).map(r=>`
+      <div class="gs-row" data-kind="thane" data-id="${r.id}" data-bdm="${esc(r.bdm)}" data-pin="${esc(r.pincode)}">
+        <div class="gs-row-main">📍 Pincode ${esc(r.pincode)}</div>
+        <div class="gs-row-sub">${esc(r.bdm)} · ${esc(r.region)} · ${fmt(r.totalLeads,0)} leads · ${fmt(r.capacity,1)} kWp</div>
+      </div>`).join("");
+    panel.innerHTML = summary + (rows||mrows||trows ? rows+mrows+trows : `<div class="gs-empty">No matches for "${esc(q)}"</div>`) + (matches.length>20 || meetingMatches.length>15 || thaneMatches.length>15 ? `<div class="gs-more">Refine your search to narrow it down further</div>` : "");
+    panel.style.display = "block";
+    panel.querySelectorAll(".gs-row").forEach(el=>el.addEventListener("click", ()=>{
+      if(el.dataset.kind==="meeting"){
+        const r = MRECORDS.find(x=>String(x.id)===el.dataset.id);
+        if(r){ if(CURRENT_SECTION!=="meetings") setSection("meetings"); openMeetingModal(r); panel.style.display = "none"; input.value = ""; }
+      } else if(el.dataset.kind==="thane"){
+        const r = THRECORDS.find(x=>String(x.id)===el.dataset.id && x.bdm===el.dataset.bdm && x.pincode===el.dataset.pin);
+        if(r){ if(CURRENT_SECTION!=="thane") setSection("thane"); openThaneDetailModal(r); panel.style.display = "none"; input.value = ""; }
+      } else {
+        const r = RECORDS.find(x=>String(x.id)===el.dataset.id);
+        if(r){ if(CURRENT_SECTION!=="installation") setSection("installation"); openProjectModal(r); panel.style.display = "none"; input.value = ""; }
+      }
+    }));
+  };
+  input.addEventListener("input", run);
+  input.addEventListener("focus", run);
+  document.addEventListener("click", (e)=>{ if(!document.getElementById("gsearchWrap").contains(e.target)) panel.style.display = "none"; });
+  document.addEventListener("keydown", (e)=>{ if(e.key==="Escape"){ panel.style.display = "none"; input.blur(); } });
+}
+initGlobalSearch();
+
+/* ============================= AUTO GEO-RESOLVE (live, client-side) =============================
+   Runs in YOUR browser once the dashboard is open — this is not a Cowork/backend feature, so it
+   works the same way here as it would on any other host. For any Mumbai record that still has
+   raw lat/lng but no resolved cluster after the steps above, this reverse-geocodes it via
+   OpenStreetMap's free Nominatim API (no API key needed), pulls a pincode or district name out
+   of the response, and applies the same CLUSTER_MAP / district-fallback rules used everywhere
+   else. Results are cached in localStorage so repeat visits are instant and Nominatim isn't
+   re-queried for coordinates already resolved. Runs at ~1 request/second in the background,
+   respecting Nominatim's usage policy, and re-renders the current tab as results land — so
+   numbers visibly fill in live rather than needing a manual refresh.
+   NOTE: if the environment this page runs in blocks outbound network calls, this step just
+   fails silently (caught below) and those rows stay Unmapped — everything else keeps working. */
+const GEOCODE_CACHE_KEY = "ss_chs_geocode_cache_v1";
+function loadGeoCache(){ try{ return JSON.parse(localStorage.getItem(GEOCODE_CACHE_KEY) || "{}"); }catch(e){ return {}; } }
+function saveGeoCache(cache){ try{ localStorage.setItem(GEOCODE_CACHE_KEY, JSON.stringify(cache)); }catch(e){ /* storage unavailable — non-fatal */ } }
+function geoKey(lat,lng){ return lat.toFixed(4)+","+lng.toFixed(4); }
+function districtFromNominatim(addr){
+  const s = [addr.state_district, addr.county, addr.city_district, addr.city, addr.state].filter(Boolean).join(" ").toLowerCase();
+  if(s.includes("suburban")) return "Mumbai Suburban";
+  if(s.includes("thane")) return "Thane";
+  if(s.includes("raigad")) return "Raigad";
+  if(s.includes("palghar")) return "Palghar";
+  if(s.includes("mumbai")) return "Mumbai City";
+  return null;
+}
+let geocodeRunning = false;
+/* Visible diagnostics — surfaced via geoStatusBanner() below — so it's obvious from the
+   dashboard itself whether auto-resolve is running, finished, or being blocked outright,
+   instead of silently doing nothing when something's wrong. */
+const GEO_STATUS = { started:false, done:false, total:0, checked:0, resolved:0, attempted:0, failed:0, noCoords:0 };
+function geoStatusBanner(){
+  if(!GEO_STATUS.started && GEO_STATUS.noCoords===0) return "";
+  const noCoordNote = GEO_STATUS.noCoords>0 ? ` ${GEO_STATUS.noCoords} unmapped project(s) have no coordinate at all in the sheet (blank, or a shortened Google Maps link) — no lookup, automatic or manual, can resolve those without a real address or pincode.` : "";
+  if(!GEO_STATUS.started) return noCoordNote ? `<div class="banner">ℹ️${noCoordNote}</div>` : "";
+  if(!GEO_STATUS.done){
+    return `<div class="banner">🔄 Auto-resolving locations in the background: ${GEO_STATUS.checked} of ${GEO_STATUS.total} checked, ${GEO_STATUS.resolved} resolved so far. Keep this tab open — the first run can take a few minutes (~1 lookup/second).${noCoordNote}</div>`;
+  }
+  if(GEO_STATUS.attempted>0 && GEO_STATUS.failed===GEO_STATUS.attempted){
+    return `<div class="banner">⚠️ Automatic location lookup failed for all ${GEO_STATUS.attempted} attempt(s) this session — this environment is likely blocking outbound requests to nominatim.openstreetmap.org. A Pincode column, page refresh, or waiting longer won't fix this specifically; it needs this dashboard opened somewhere that allows outbound network calls.${noCoordNote}</div>`;
+  }
+  if(GEO_STATUS.resolved>0){
+    return `<div class="banner ok">✅ Auto-resolve finished this session: ${GEO_STATUS.resolved} of ${GEO_STATUS.total} coordinate(s) newly resolved.${noCoordNote}</div>`;
+  }
+  return noCoordNote ? `<div class="banner">ℹ️${noCoordNote}</div>` : "";
+}
+async function runAutoGeocode(onProgress){
+  if(geocodeRunning || typeof fetch !== "function") return;
+  geocodeRunning = true;
+  const cache = loadGeoCache();
+  const unmapped = mumbaiRows().filter(r => r.cluster==="Unmapped");
+  const targets = unmapped.filter(r => r.lat && r.lng);
+  GEO_STATUS.started = true; GEO_STATUS.done = false;
+  GEO_STATUS.total = targets.length; GEO_STATUS.checked = 0; GEO_STATUS.resolved = 0;
+  GEO_STATUS.attempted = 0; GEO_STATUS.failed = 0;
+  GEO_STATUS.noCoords = unmapped.length - targets.length;
+  let resolvedCount = 0;
+  for(const r of targets){
+    const key = geoKey(r.lat, r.lng);
+    let result = cache[key];
+    if(result === undefined){
+      GEO_STATUS.attempted++;
+      try{
+        const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${r.lat}&lon=${r.lng}&zoom=16&addressdetails=1`;
+        const res = await fetch(url, { headers: { "Accept-Language":"en" } });
+        const data = await res.json();
+        const addr = data.address || {};
+        result = { postcode: (addr.postcode||"").replace(/\D/g,""), district: districtFromNominatim(addr) };
+      }catch(e){ result = { error:true }; GEO_STATUS.failed++; }
+      cache[key] = result;
+      saveGeoCache(cache);
+      await new Promise(res=>setTimeout(res, 1100)); // ~1 req/sec, per Nominatim's usage policy
+    }
+    GEO_STATUS.checked++;
+    if(result && !result.error){
+      let resolved = null;
+      if(result.postcode && PINCODE_TO_CLUSTER[result.postcode]) resolved = { cluster: PINCODE_TO_CLUSTER[result.postcode].cluster, pincode: result.postcode };
+      else if(result.postcode && districtFallbackCluster(result.postcode)) resolved = { cluster: districtFallbackCluster(result.postcode).cluster, pincode: result.postcode };
+      else if(result.district && DISTRICT_CLUSTER[result.district]) resolved = { cluster: DISTRICT_CLUSTER[result.district], pincode: result.postcode || r.pincode };
+      if(resolved){
+        r.cluster = resolved.cluster;
+        r.pincode = resolved.pincode || r.pincode;
+        r.clusterSource = "nominatim";
+        resolvedCount++;
+        GEO_STATUS.resolved = resolvedCount;
+        if(onProgress) onProgress(resolvedCount);
+      }
+    }
+  }
+  GEO_STATUS.done = true;
+  geocodeRunning = false;
+}
+
+/* ============================= NAV / BOOT ============================= */
+const RENDERERS = {
+  abusalim: renderAbuSalim,
+  central: renderCentral, mumbai: renderMumbai, clusterx: renderClusterExplorer,
+  bdm: renderBDM, pincode: renderPincode, floors: renderFloors, capacity: renderCapacity,
+  mms: ()=>renderCategoryTab("mmsCategory","Categorised from 'MMS Installation Method': Penetrative on RCC/water-tank, Non-Penetrative (ballasted), or Shed-mounted."),
+  discom: ()=>renderCategoryTab("discom"),
+  moduletech: ()=>renderCategoryTab("moduleTech"),
+  dcr: ()=>renderCategoryTab("dcrStatus"),
+  metermerging: ()=>renderCategoryTab("meterMerge"),
+  payment: ()=>renderCategoryTab("paymentType","Note: the sheet currently tracks Payment Type as Direct (Capex/Opex) vs EMI only — a distinct 'ZIP' business model isn't captured as its own field yet. Add a dedicated column if you want Capex/Opex/ZIP split separately."),
+  inverter: ()=>renderCategoryTab("inverterType"),
+  goodzero: ()=>renderCategoryTab("goodZero"),
+  map: renderMap, projects: renderProjects,
+  mt_overview: renderMTOverview, mt_maxsociety: renderMTMaxSociety, mt_area: renderMTArea,
+  mt_day: renderMTDay, mt_week: renderMTWeek, mt_month: renderMTMonth, mt_quarter: renderMTQuarter, mt_year: renderMTYear,
+  mt_cmpmonth: renderMTCompareMonth, mt_cmpquarter: renderMTCompareQuarter, mt_cmpyear: renderMTCompareYear,
+  mt_log: renderMTLog,
+  th_overview: renderTHOverview, th_region: renderTHRegion, th_bdm: renderTHBDM, th_pincode: renderTHPincode,
+  th_maxpincode: renderTHMaxPincode, th_capacity: renderTHCapacity, th_detail: renderTHDetail,
+};
+const INSTALLATION_TABS = new Set(["abusalim","central","mumbai","clusterx","bdm","pincode","floors","capacity","mms","discom","moduletech","dcr","metermerging","payment","inverter","goodzero","map","projects"]);
+let CURRENT_TAB = "abusalim";
+let CURRENT_SECTION = "installation";
+function setActiveTab(tab){
+  CURRENT_TAB = tab;
+  document.querySelectorAll(".navitem").forEach(n=>n.classList.toggle("active", n.dataset.tab===tab));
+  document.getElementById("pageTitle").textContent = TAB_TITLES[tab] || tab;
+  (RENDERERS[tab] || renderAbuSalim)();
+  if(tab.startsWith("mt_")){
+    const banner = mtStatusBanner();
+    const contentEl = document.getElementById("content");
+    if(banner && contentEl) contentEl.insertAdjacentHTML("afterbegin", banner);
+  }
+  if(tab.startsWith("th_")){
+    const banner = thStatusBanner();
+    const contentEl = document.getElementById("content");
+    if(banner && contentEl) contentEl.insertAdjacentHTML("afterbegin", banner);
+  }
+}
+function setSection(section){
+  CURRENT_SECTION = section;
+  document.querySelectorAll(".section-card").forEach(c=>c.classList.toggle("active", c.dataset.section===section));
+  document.getElementById("navInstallation").style.display = section==="installation" ? "" : "none";
+  document.getElementById("navMeetings").style.display = section==="meetings" ? "" : "none";
+  document.getElementById("navThane").style.display = section==="thane" ? "" : "none";
+  const defaultTab = section==="installation" ? "abusalim" : section==="meetings" ? "mt_overview" : "th_overview";
+  setActiveTab(defaultTab);
+}
+document.querySelectorAll(".navitem").forEach(n=>n.addEventListener("click", ()=>setActiveTab(n.dataset.tab)));
+document.querySelectorAll(".section-card").forEach(c=>c.addEventListener("click", ()=>setSection(c.dataset.section)));
+
+async function boot(){
+  try{
+    const [installRows, meetingRowsResult, thaneRowsResult] = await Promise.allSettled([fetchRows(), fetchMeetingRows(), fetchThaneRows()]);
+    if(installRows.status==="fulfilled"){
+      RECORDS = buildRecords(installRows.value);
+      consolidateBDMNames(RECORDS);
+    } else {
+      console.warn("Installation sheet failed to load:", installRows.reason);
+    }
+    if(meetingRowsResult.status==="fulfilled"){
+      MRECORDS = buildMeetingRecords(meetingRowsResult.value);
+    } else {
+      console.warn("Meeting Tracker sheet failed to load:", meetingRowsResult.reason);
+      MT_STATUS.fetchError = (meetingRowsResult.reason && meetingRowsResult.reason.message) || String(meetingRowsResult.reason);
+    }
+    if(thaneRowsResult.status==="fulfilled"){
+      THRECORDS = buildThaneRecords(thaneRowsResult.value);
+    } else {
+      console.warn("Thane Leads sheet failed to load:", thaneRowsResult.reason);
+      TH_STATUS.fetchError = (thaneRowsResult.reason && thaneRowsResult.reason.message) || String(thaneRowsResult.reason);
+    }
+    if(!IN_COWORK && installRows.status!=="fulfilled" && meetingRowsResult.status!=="fulfilled" && thaneRowsResult.status!=="fulfilled"){
+      document.getElementById("content").innerHTML = `<div class="banner">⚠️ Standalone hosting isn't wired up yet: ${esc(installRows.reason?.message||"")} Fill in PUBLISHED_CSV_URL, MEETING_PUBLISHED_CSV_URL and THANE_PUBLISHED_CSV_URL near the top of the &lt;script&gt; once all three sheets are Published to web as CSV.</div>`;
+      document.getElementById("syncMeta").textContent = "Not configured for standalone hosting";
+      return;
+    }
+    LAST_SYNC = new Date();
+    const meetingNote = meetingRowsResult.status==="fulfilled" ? ` · ${MRECORDS.length} meetings` : " · meeting sync failed";
+    const thaneNote = thaneRowsResult.status==="fulfilled" ? ` · ${THRECORDS.length} Thane leads` : " · Thane sync failed";
+    document.getElementById("syncMeta").textContent = `Live · ${RECORDS.length} projects${meetingNote}${thaneNote} · synced ${LAST_SYNC.toLocaleString("en-IN")}`;
+    const activeTab = document.querySelector(".navitem.active")?.dataset.tab || "abusalim";
+    setActiveTab(activeTab);
+    let lastGeoRender = Date.now();
+    runAutoGeocode((n)=>{
+      // re-render the tab the user is currently looking at, throttled to avoid jumpiness
+      if(Date.now() - lastGeoRender > 3000){
+        lastGeoRender = Date.now();
+        setActiveTab(CURRENT_TAB);
+        const meta = document.getElementById("syncMeta");
+        if(meta) meta.textContent = `Live · ${RECORDS.length} projects${meetingNote}${thaneNote} · ${n} coordinate(s) auto-resolved this session · synced ${LAST_SYNC.toLocaleString("en-IN")}`;
+      }
+    }).then(()=> setActiveTab(CURRENT_TAB)); // final render once the background pass finishes
+  }catch(err){
+    document.getElementById("content").innerHTML = `<div class="banner">⚠️ Could not load live data: ${esc(err.message||String(err))}. Try "Sync now".</div>`;
+    document.getElementById("syncMeta").textContent = "Sync failed";
+  }
+}
+document.getElementById("refreshBtn").addEventListener("click", boot);
+boot();
+</script>
+</body>
+</html>
